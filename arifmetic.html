@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Дії в стовпчик</title>
+<meta name="claude:search" content="Тренажер арифметичних дій: учень додає, віднімає, множить і ділить десяткові дроби в стовпчик у готовому шаблоні з клітинками, а звичайні дроби розв’язує крок за кроком. Дві вкладки, серії по 10 випадкових завдань, перевірка кожного рядка запису, збережені результати серій. Вигляд зошита в клітинку з цифровою клавіатурою поруч.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fff;--ink:#191b4a;--soft:#4d5080;--grid:#d3dff8;--pen:#2338d8;--red:#c4161f;--redbg:#ffe1e1;--ok:#0b6e3b;--side:#ffd23f;--key:#fff;--bar:#2338d8;--go:#2338d8;--goInk:#fff;--step:#ffe58f;--slot:#edf2ff;--edge:#8ea2ec;--cur:#ffe06e}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#15173a;--ink:#f1f0ff;--soft:#b9bce8;--grid:#262a5e;--pen:#a5b4ff;--red:#ff9a9a;--redbg:#5a2138;--ok:#6bdca0;--side:#262a66;--key:#363b85;--bar:#0d0f2b;--go:#ffd23f;--goInk:#191b4a;--step:#1b1e4d;--slot:#23275a;--edge:#5d67bd;--cur:#5a4c10}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#15173a;--ink:#f1f0ff;--soft:#b9bce8;--grid:#262a5e;--pen:#a5b4ff;--red:#ff9a9a;--redbg:#5a2138;--ok:#6bdca0;--side:#262a66;--key:#363b85;--bar:#0d0f2b;--go:#ffd23f;--goInk:#191b4a;--step:#1b1e4d;--slot:#23275a;--edge:#5d67bd;--cur:#5a4c10}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding:16px 0 260px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.45 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit;min-height:44px;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.go{background:var(--go);color:var(--goInk);font-weight:700;padding:0 20px;min-height:50px}
+.quiet{background:none;text-decoration:underline;text-underline-offset:3px;padding:0 8px}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.72em;line-height:1.15;margin:0 .12em}
+.fr span:first-child{border-bottom:2px solid;padding:0 .2em}.fr span:last-child{padding:0 .2em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="nojs" style="padding:32px 20px;max-width:520px;margin:0 auto"><h2>Відкрий тренажер у браузері</h2>
+<p>Це лише перегляд файлу: він показує сторінку, але не запускає завдання. Відкрий файл у Chrome, Edge, Firefox або за посиланням у Safari.</p></div>
+<script>document.getElementById('nojs').remove()</script>
+
+<style>
+header{background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;align-items:center;gap:6px 24px;padding:10px max(16px,3vw)}
+h1{font-size:22px;font-weight:700;line-height:1.1;flex:1}
+header button{background:none;color:#fff;font-weight:500;padding:0 16px}
+header :focus-visible{outline-color:#fff}
+nav{display:flex;gap:6px}
+@media(hover:hover){header button:hover{background:#ffffff22}}
+header button[aria-pressed=true]{background:#ffd23f;color:#191b4a}
+#bRes{order:1}
+@media(max-width:720px){nav{order:2;width:100%}nav button{flex:1;padding:0 4px}}
+</style>
+<header>
+<h1>Дії в стовпчик</h1>
+<nav aria-label="Розділи"><button id="t-dec" data-tab="dec">Десяткові дроби</button><button id="t-fr" data-tab="fr">Звичайні дроби</button></nav>
+<button id="bRes">Результати</button>
+</header>
+
+<style>
+#work{flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}
+#sheet{padding:12px 8px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:var(--c,36px) var(--c,36px);background-position:var(--ox,0) var(--oy,0)}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;width:100%;max-width:640px;padding:0 6px}
+.steps{display:flex;gap:4px;list-style:none;padding:0;margin:0;flex:1 1 300px;align-items:center}
+.steps li{flex:1;height:32px;border-radius:6px;display:grid;place-items:center;font-weight:500;font-size:15px;background:var(--slot);color:var(--ink)}
+.steps .now{background:var(--ink);color:var(--paper)}
+.steps .ok{background:var(--ok);color:var(--paper)}.steps .fix{background:var(--side);color:var(--ink)}.steps .no{background:var(--redbg);color:var(--red)}
+.ops{display:flex;gap:4px;background:var(--paper);border-radius:8px}
+.ops button{min-width:44px;padding:0 8px;font-weight:700;font-size:22px;background:var(--slot)}
+.ops button:first-child{font-size:16px;font-weight:500;padding:0 12px}
+.ops button[aria-pressed=true]{background:var(--pen);color:var(--paper)}
+#ask{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;background:var(--paper);border:2px solid var(--pen);border-radius:8px;padding:10px 14px;max-width:640px}
+#ask p{flex:1 1 220px}
+#prob{font-size:30px;font-weight:500;line-height:1.25;background:var(--paper);padding:2px 14px;border-radius:8px;white-space:nowrap}
+#board{position:relative}
+.grid{display:grid;grid-auto-rows:var(--c);font-size:calc(var(--c)*.68);line-height:1}
+.grid>*{display:grid;place-items:center;position:relative}
+.grid .rule{place-self:start stretch;height:3px;margin-top:-1px;background:var(--ink);z-index:2}
+.grid .vr{place-self:stretch start;width:3px;margin-left:-1px;background:var(--ink);z-index:2}
+.grid .sg{font-weight:500;transform:translateY(-50%)}
+.slot{min-height:0;padding:0;border-radius:0;background:var(--slot);color:var(--pen);font-weight:500;box-shadow:inset 0 0 0 1px var(--edge);position:relative;display:grid;place-items:center}
+.slot.cur{background:var(--cur);box-shadow:inset 0 0 0 3px var(--pen);z-index:1;outline:none}
+.slot.bad{background:var(--redbg);color:var(--red);box-shadow:inset 0 0 0 2px var(--red)}
+.slot.bad.cur{box-shadow:inset 0 0 0 4px var(--red)}
+.slot.good{color:var(--ok)}
+.cm::after{content:",";position:absolute;right:-.13em;bottom:.12em;z-index:3;font-weight:700;pointer-events:none}
+.slot.cm{z-index:2}
+.car{min-height:0;padding:0;background:none;font-size:.6em;color:var(--pen);font-weight:500;align-items:end!important;padding-bottom:3px}
+.car:empty::before{content:"";width:10px;height:10px;border:1.5px dashed var(--edge);border-radius:50%;margin-bottom:3px}
+#note{font-size:14px;color:var(--soft);background:var(--paper);padding:2px 10px;border-radius:6px;text-align:center;max-width:460px}
+.frs{display:grid;gap:12px;background:var(--paper);padding:6px 10px;border-radius:8px}
+.fl{display:grid;grid-template-columns:118px auto;gap:4px 18px;align-items:center}
+.fl>span{color:var(--soft);font-size:15px;line-height:1.25}
+.fx{display:flex;align-items:center;gap:8px;font-size:24px;font-weight:500}
+.fx .f{display:flex;flex-direction:column;align-items:stretch;gap:5px;text-align:center}
+.fx .f i{height:3px;background:var(--ink)}
+.fx .p{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px}
+.fx .slot{width:52px;height:40px;border-radius:5px;font-size:22px}
+.fx .slot.w{height:52px;font-size:26px}
+@media(max-width:560px){.fl{grid-template-columns:1fr}}
+#side{background:var(--side);padding:12px 12px 14px;display:flex;flex-direction:column;gap:10px;position:sticky;bottom:0;z-index:5}
+#side>*{width:100%;max-width:520px;margin-inline:auto}
+#now{font-weight:500}
+#msg{font-weight:500;background:var(--paper);border-radius:8px;padding:9px 12px}
+#msg.err{color:var(--red)}#msg.good{color:var(--ok)}
+#pad{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+#pad button{background:var(--key);font-size:22px;font-weight:500;padding:0}
+#pad button:active{background:var(--step)}
+#pad button:disabled{opacity:.35;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px}.row .go{flex:1 1 140px}
+#bNext{flex:1 1 140px;background:var(--key);font-weight:500;min-height:50px;padding:0 10px}
+#kb{display:none;font-size:14px}
+#nostore{font-size:14px}
+@media(min-width:700px){html{scroll-padding:16px 0}
+#work{grid-template-columns:minmax(0,1.35fr) minmax(270px,1fr);grid-template-rows:auto}
+#sheet{padding:20px 12px 28px;gap:16px}
+#side{position:static;justify-content:center;padding:24px clamp(14px,3vw,44px);gap:16px}
+#side>*{max-width:400px}
+#now{font-size:19px;line-height:1.35}
+#pad{grid-template-columns:repeat(3,1fr);gap:8px}#pad button{min-height:54px}
+#pad [data-k="1"]{order:1}#pad [data-k="2"]{order:2}#pad [data-k="3"]{order:3}#pad [data-k="4"]{order:4}#pad [data-k="5"]{order:5}#pad [data-k="6"]{order:6}#pad [data-k="7"]{order:7}#pad [data-k="8"]{order:8}#pad [data-k="9"]{order:9}#pad [data-k=","]{order:10}#pad [data-k="0"]{order:11}#pad [data-k=del]{order:12}
+#kb{display:block}}
+</style>
+<main id="work">
+<section id="sheet" aria-label="Завдання">
+  <div class="top"><ol class="steps" id="steps"></ol><div class="ops" id="ops" role="group" aria-label="Які дії тренувати"></div></div>
+  <div id="ask" hidden><p id="askT"></p><button class="go" id="askY">Почати нову</button><button class="quiet" id="askN">Лишити цю</button></div>
+  <div id="prob"></div>
+  <div id="board"></div>
+  <p id="note"></p>
+</section>
+<section id="side" aria-label="Введення">
+  <p id="now"></p>
+  <p id="msg" role="status" hidden></p>
+  <div id="pad"></div>
+  <div class="row" id="acts"><button id="bNext">Наступний рядок</button><button class="go" id="bGo">Перевірити</button></div>
+  <button class="quiet" id="bShow" hidden>Показати розв’язок</button>
+  <p id="kb">З клавіатури: цифри, кома або крапка, стрілки, Backspace. Enter перевіряє.</p>
+</section>
+</main>
+
+<style>
+#results{flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
+#sum{background:var(--side);padding:28px max(16px,3vw);display:flex;flex-direction:column;gap:18px;justify-content:center}
+#sum h2{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:700;max-width:12em;text-wrap:balance}
+#sumT:focus{outline:none}
+#sum dl{display:flex;flex-wrap:wrap;gap:10px 28px;margin:0}#sum dl div{display:flex;flex-direction:column-reverse}#sum dt{font-size:15px}#sum dd{margin:0;font-size:32px;font-weight:700;line-height:1.1}
+#sum .go{flex:0 1 auto}
+#hist{padding:28px max(16px,3vw);display:flex;flex-direction:column;gap:12px}
+#hist h2{font-size:22px}
+#hist ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+#hist li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+#hist li b{font-weight:700}
+.bar{grid-column:1/-1;height:16px;display:flex;background:var(--slot);border-radius:4px;overflow:hidden}
+.bar i{background:var(--ok)}.bar i+i{background:var(--side)}:root[data-theme=dark] .bar i+i{background:#ffd23f}
+.soft{color:var(--soft);font-size:15px}
+@media(min-width:700px){#results{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}}
+</style>
+<main id="results" hidden>
+<section id="sum"><h2 id="sumT" tabindex="-1"></h2><dl id="sumD"></dl><p id="sumP"></p><div class="row"><button class="go" id="bMore"></button></div></section>
+<section id="hist"><h2 id="histT"></h2><p class="soft" id="histP"></p><ul id="histL"></ul><div class="row"><button class="quiet" id="bClr">Стерти результати</button></div><p id="nostore" hidden>Цей браузер не дає зберігати дані, тому результати зникнуть після закриття сторінки.</p></section>
+</main>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id),KEY="stovpchyk.v1",N=10;
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const SG={add:"+",sub:"−",mul:"·",div:":"},OPN={all:"усі дії",add:"додавання",sub:"віднімання",mul:"множення",div:"ділення"},TABN={dec:"Десяткові дроби",fr:"Звичайні дроби"};
+const plural=(n,a,b,c)=>{const d=n%10,h=n%100;return d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c};
+/* число з цілих цифр n і d знаками після коми */
+const dec=(n,d)=>{const s=String(n).padStart(d+1,"0");return d?s.slice(0,-d)+","+s.slice(-d):s};
+
+/* ---------- генератори ---------- */
+const three=d=>{let n;do n=R(101,999);while(d&&n%10===0);return n};
+/* пари «ділене, дільник» з трьох цифр, у яких частка має 2 або 3 цифри без нулів */
+const DIV={2:[],3:[]};
+for(let D=101;D<1000;D++){
+  if(D%10===0)continue;
+  for(let q=11;q<1000;q++){
+    if(String(q).includes("0"))continue;
+    const k=q<100?10:100,A=D*q/k;
+    if(A>999)q=q<100?110:1000;
+    else if(Number.isInteger(A)&&A%10)DIV[q<100?2:3].push([A,D]);
+  }
+}
+const GEN={
+ dec:{
+  add(){const[da,db]=pick([[1,2],[2,1],[1,2],[2,1],[0,2],[2,0],[0,1],[1,0],[2,2],[1,1]]);return{a:three(da),da,b:three(db),db}},
+  sub(){for(;;){const t=GEN.dec.add(),x=t.a*10**(2-t.da),y=t.b*10**(2-t.db);if(x>y)return t}},
+  mul(){const[da,db]=pick([[1,1],[2,1],[1,2],[0,2],[0,1],[2,2],[1,0]]);let b;do b=R(112,999);while(String(b).includes("0"));return{a:three(da),da,b,db}},
+  div(){const k=R(1,3)<3?2:3,[a,b]=pick(DIV[k]),[da,db]=pick(k===2?[[1,2],[0,1],[1,1],[2,2],[2,1]]:[[0,2],[1,2],[1,1],[2,2]]);return{a,da,b,db}}
+ },
+ fr:(()=>{
+  const prop=()=>{for(;;){const d=R(2,12),n=R(1,d-1);if(gcd(n,d)===1)return[0,n,d]}};
+  const two=ok=>{for(;;){const a=prop(),b=prop();if(a[2]===b[2])continue;const m=R(1,10);if(m<=4&&a[2]<10)a[0]=R(1,3);if(m<=2&&b[2]<10)b[0]=R(1,2);if(ok(a,b,a[0]*a[2]+a[1],b[0]*b[2]+b[1]))return{a,b}}};
+  const lcm=(a,b)=>a*b/gcd(a,b);
+  return{add:()=>two((a,b)=>lcm(a[2],b[2])<=60),sub:()=>two((a,b,x,y)=>lcm(a[2],b[2])<=60&&x*b[2]>y*a[2]),
+   mul:()=>two((a,b,x,y)=>x*y<=300&&a[2]*b[2]<=120),div:()=>two((a,b,x,y)=>x*b[2]<=300&&a[2]*y<=200&&x*b[2]!==a[2]*y)}
+ })()
+};
+function series(tab,op){
+  const ops=op==="all"?["add","sub","mul","div","add","sub","mul","div",...shuf(["add","sub","mul","div"]).slice(0,2)]:Array(N).fill(op);
+  const seen=new Set(),out=ops.map(o=>{let t,k;do{t={op:o,...GEN[tab][o]()};k=JSON.stringify(t)}while(seen.has(k));seen.add(k);return t});
+  if(op==="all"){const r={add:0,sub:1,mul:2,div:3};out.sort((x,y)=>r[x.op]-r[y.op])}
+  return{op,tasks:out,i:0,marks:[],v:{},c:{},car:{},err:false,done:false};
+}
+
+/* ---------- шаблони: кожне завдання стає списком рядків ----------
+   рядок: s — клітинки, dir — напрям письма (-1 справа наліво), check() -> {miss} | {bad:[…],m} | {}, sol — розв’язок, solc — де кома */
+let T,RUN,cur=null,typed=null;
+const val=(r,i)=>RUN.v[r+"_"+i]||"",nums=(r)=>T.rows[r].s.map((_,i)=>val(r,i));
+
+/* перевірка рядка, де кожна цифра має своє місце: e — очікувані цифри, u — клітинка одиниць, comma — чи є кома */
+function place(id,e,u,comma,m){
+  let lo=e.findIndex(x=>x!=="0");if(lo<0||lo>u)lo=u;
+  let hi=e.length-1;while(hi>u&&e[hi]==="0")hi--;
+  return{sol:e.map((x,i)=>i>=lo&&i<=hi?x:""),solc:comma&&hi>u?u:null,check(r){
+    const g=nums(r);if(g.every(x=>!x))return{miss:1};
+    const bad=[];g.forEach((x,i)=>{if(x?x!==e[i]:i>=lo&&i<=hi)bad.push(i)});
+    if(bad.length)return{bad,m:m.d};
+    const c=RUN.c[r]??null,tail=g.some((x,i)=>x&&i>u);
+    if(comma&&(tail?c!==u:c!==null&&c!==u))return{bad:[c??u],m:m.c||m.d};
+    return{}}};
+}
+const padL=(n,k)=>String(n).padStart(k,"0").split("");
+
+function buildDec(t){
+  const A=dec(t.a,t.da),B=dec(t.b,t.db),rows=[],fix=[],rule=[],sg=[];
+  const row=(id,label,r,c,n,dir,p,comma)=>rows.push({label,dir,comma,s:Array.from({length:n},(_,i)=>({r,c:c+i})),...p});
+  const print=(n,d,r,end)=>String(n).split("").forEach((x,i,a)=>fix.push({r,c:end-a.length+1+i,x,cm:d>0&&i===a.length-1-d}));
+  if(t.op==="add"||t.op==="sub"){
+    /* 4 клітинки цілої частини, 2 після коми; перша колонка під знак */
+    const a=t.a*10**(2-t.da),b=t.b*10**(2-t.db),s=t.op==="add"?a+b:a-b;
+    const add=t.op==="add";
+    print(t.a,t.da,2,4+t.da);
+    row("b",`Запиши ${B} під числом ${A}. Торкнись клітинки, де стоятиме перша цифра.`,3,1,6,1,place("b",padL(b,6),3,true,{d:`Число ${B} записано не так. Одиниці мають стояти під одиницями, десяті під десятими.`,c:"У другому числі кома не на місці: вона має бути під комою першого."}),true);
+    row("r",add?"Додавай справа наліво, з наймолодшого розряду.":"Віднімай справа наліво. Порожнє місце після коми означає нуль.",4,1,6,-1,place("r",padL(s,6),3,true,{d:add?"Перевір червоні клітинки. Чи не забуто перенесену одиницю?":"Перевір червоні клітинки. Чи не забуто позичену одиницю?",c:"Цифри правильні, а кома ні. Вона стоїть під комами чисел угорі."}),true);
+    rule.push({r:4,c:1,n:6});sg.push({r:3,c:0,x:SG[t.op]});
+    return{rows,fix,rule,sg,cols:7,nr:4,car:add?"1":"•",carN:6,start:null,
+      note:add?"Кружечок над числом: торкнись, щоб позначити перенесену одиницю. Це не оцінюється.":"Кружечок над числом: торкнись, щоб поставити крапку, коли позичаєш. Це не оцінюється."};
+  }
+  if(t.op==="mul"){
+    print(t.a,t.da,1,6);print(t.b,t.db,2,6);sg.push({r:2,c:3,x:"×"});rule.push({r:3,c:1,n:6});
+    const bs=String(t.b).split("").reverse();
+    bs.forEach((d,i)=>row("p"+i,`Помнож ${t.a} на ${d}, не зважаючи на кому.`,3+i,3-i,4,-1,place("p"+i,padL(t.a*d,4),3,false,{d:`Помилка в добутку ${t.a} · ${d}. Перемнож ще раз справа наліво.`})));
+    sg.push({r:4,c:0,x:"+"});rule.push({r:6,c:1,n:6});
+    const k=t.da+t.db,pr=place("r",padL(t.a*t.b,6),5-k,true,{d:"Добутки на кожну цифру правильні, а в сумі є помилка. Додай стовпчики ще раз.",c:`Цифри правильні, а кома ні. Після коми в множниках разом ${k} ${plural(k,"цифра","цифри","цифр")}, стільки ж має бути в добутку.`});
+    pr.sol=pr.sol.map((x,i)=>x||(i>5-k?"0":x));pr.solc=5-k;
+    row("r","Додай три добутки й постав кому.",6,1,6,-1,pr,true);
+    return{rows,fix,rule,sg,cols:7,nr:6,start:[0,3],note:""};
+  }
+  /* ділення куточком */
+  const sh=t.db-t.da,D=t.b,digs=String(t.a)+"0".repeat(Math.max(0,sh)),u=2+sh;
+  const e=digs.padEnd(5,"0").split("");
+  const q=[];let rem=t.a;do{const d=Math.floor(rem/D);q.push(d);rem=(rem-d*D)*10}while(rem);
+  /* частка = q[0],q[1]q[2] · 10^sh */
+  const qd=sh>=0?q.join("").padEnd(sh+1,"0"):"0".repeat(-sh)+q.join(""),qu=sh>=0?sh:0;
+  const SD=dec(Number(digs),Math.max(0,-sh)),QN=qd.padEnd(5,"0").split("");
+  const mv=t.db?`Перенеси кому вправо на ${t.db} ${plural(t.db,"цифру","цифри","цифр")} в обох числах, щоб дільник став цілим. `:"Дільник уже цілий, кому не переносимо. ";
+  row("a",mv+"Запиши ділене.",1,1,5,1,place("a",e,u,true,{d:`Ділене записано не так. Кома рухається вправо на ${t.db} ${plural(t.db,"цифру","цифри","цифр")}, а якщо цифр бракує, дописуємо нулі.`,c:`Кома в діленому не на місці. ${t.db?`У числі ${A} її переносимо на ${t.db} ${plural(t.db,"цифру","цифри","цифр")} вправо.`:"Її не переносимо."}`}),true);
+  row("d","Запиши дільник без коми.",1,6,3,1,place("d",padL(D,3),2,false,{d:`Дільник має бути цілим числом: у ${B} прибираємо кому.`}));
+  row("q","Добирай цифри частки по одній. Коли ціла частина діленого закінчилась, постав кому.",2,6,5,1,place("q",QN,qu,true,{d:"Помилка в частці. Перевір червоні цифри; якщо ціла частина не ділиться, на початку пишемо 0.",c:"Цифри частки правильні, а кома ні. Її ставимо, щойно закінчилась ціла частина діленого."}),true);
+  rule.push({r:2,c:6,n:5});
+  const nth=i=>["першу","другу","третю"][i]+(sh<0?" ненульову":"");
+  rem=t.a;
+  q.forEach((d,i)=>{
+    const end=3+i,w=i?4:3,last=i===q.length-1,p=d*D;
+    row("p"+i,`Помнож дільник ${D} на ${nth(i)} цифру частки й запиши під ${i?"остачею":"діленим"}.`,2+i*2,end-w+1,w,-1,place("p"+i,padL(p,w),w-1,false,{d:`Перевір добуток: ${D} помнож на ${nth(i)} цифру частки.`}));
+    sg.push({r:2+i*2,c:end-w,x:"−"});rule.push({r:3+i*2,c:end-w+1,n:w});
+    rem=(rem-p)*10;
+    if(last)row("z","Відніми. В остачі має вийти 0.",3+i*2,end,1,-1,place("z",["0"],0,false,{d:"Ділення має закінчитися остачею 0."}));
+    else row("m"+i,"Відніми й допиши справа наступну цифру діленого або 0.",3+i*2,end-2,4,-1,place("m"+i,padL(rem,4),3,false,{d:"Перевір віднімання й дописану праворуч цифру."}));
+  });
+  return{rows,fix,rule,sg,vr:{r:1,c:6,n:2},cols:11,nr:1+q.length*2,start:[0,0],note:"",
+    next(r){const first=rows.findIndex((x,i)=>i>2&&nums(i).every(y=>!y));if(r===0)return 1;if(r===1)return 2;if(r===2)return first<0?2:first;if((r-3)%2===0)return r+1;return r===rows.length-1?2:2}};
+}
+
+function buildFr(t){
+  const imp=x=>[x[0]*x[2]+x[1],x[2]],a=imp(t.a),b=imp(t.b),rows=[],lines=[];
+  const S=()=>({}),eq=(n,d,p)=>n&&d&&n*p[1]===d*p[0],lc=a[1]*b[1]/gcd(a[1],b[1]);
+  const four=(label,tag,parts,miss,check,sol)=>{rows.push({label,s:parts.map(S),dir:1,sol,check(r){const g=nums(r);if(miss(g))return{miss:1};return check(g.map(Number),g)}});lines.push({tag})};
+  const any=g=>g.some(x=>!x);
+  if(t.a[0]||t.b[0]){
+    const A=!!t.a[0],B=!!t.b[0],s=[...(A?a:[]),...(B?b:[])];
+    four("Мішане число запиши неправильним дробом: ціле помнож на знаменник і додай чисельник.","Неправильні дроби",s,any,g=>{const bad=[];let k=0;for(const[x,p]of[[A,a],[B,b]])if(x){if(!eq(g[k],g[k+1],p))bad.push(k,k+1);k+=2}return bad.length?{bad,m:"Чисельник: ціла частина, помножена на знаменник, плюс чисельник. Знаменник не змінюється."}:{}},s.map(String));
+    Object.assign(lines.at(-1),{kind:"two",fa:A?null:a,fb:B?null:b,sg:SG[t.op]});
+  }
+  let res;
+  if(t.op==="add"||t.op==="sub"){
+    const x=a[0]*lc/a[1],y=b[0]*lc/b[1];res=[t.op==="add"?x+y:x-y,lc];
+    four("Зведи дроби до спільного знаменника.","Спільний знаменник",[0,0,0,0],any,g=>{const bad=[];if(g[1]!==g[3])return{bad:[1,3],m:"Знаменники мають бути однакові."};if(!eq(g[0],g[1],a))bad.push(0,1);if(!eq(g[2],g[3],b))bad.push(2,3);return bad.length?{bad,m:"Чисельник і знаменник треба помножити на те саме число."}:{}},[x,lc,y,lc].map(String));
+    Object.assign(lines.at(-1),{kind:"two",sg:SG[t.op]});
+  }else if(t.op==="mul"){
+    res=[a[0]*b[0],a[1]*b[1]];
+    four("Запиши добуток чисельників над добутком знаменників. Можна одразу скорочувати.","Під однією рискою",[0,0,0,0],any,g=>eq(g[0]*g[1],g[2]*g[3],res)?{}:{bad:[0,1,2,3],m:"Угорі мають бути обидва чисельники, унизу обидва знаменники."},[a[0],b[0],a[1],b[1]].map(String));
+    Object.assign(lines.at(-1),{kind:"one"});
+  }else{
+    res=[a[0]*b[1],a[1]*b[0]];
+    four("Заміни ділення множенням: другий дріб переверни.","Множення на обернений",[0,0,0,0],any,g=>{const bad=[];if(!eq(g[0],g[1],a))bad.push(0,1);if(!eq(g[2],g[3],[b[1],b[0]]))bad.push(2,3);return bad.length?{bad,m:"Перший дріб лишається без змін, у другому чисельник і знаменник міняються місцями."}:{}},[a[0],a[1],b[1],b[0]].map(String));
+    Object.assign(lines.at(-1),{kind:"two",sg:"·"});
+  }
+  four(t.op==="add"?"Додай чисельники, знаменник лиши.":t.op==="sub"?"Відніми чисельники, знаменник лиши.":"Перемнож чисельники і знаменники.","Результат",[0,0],any,g=>eq(g[0],g[1],res)?{}:{bad:[0,1],m:"Результат обчислено неправильно. Перевір чисельник і знаменник."},res.map(String));
+  lines.at(-1).kind="res";
+  const k=gcd(...res),n=res[0]/k,d=res[1]/k,w=Math.floor(n/d),m=n%d;
+  four("Скороти дріб і виділи цілу частину. Порожні клітинки лишай, якщо цілої чи дробової частини немає.","Відповідь",[0,0,0],g=>g.every(x=>!x),(g,s)=>{
+    const[W,x,y]=g;if((s[1]||s[2])&&!(s[1]&&y))return{bad:[1,2],m:"У дробу мають бути і чисельник, і знаменник."};
+    if((W*(y||1)+x)*d!==n*(y||1))return{bad:[0,1,2].filter(i=>s[i]),m:"Відповідь не дорівнює результату рядком вище."};
+    if(y&&x>=y)return{bad:[1,2],m:"Чисельник не менший за знаменник, тож виділи цілу частину."};
+    if(y&&x&&gcd(x,y)>1)return{bad:[1,2],m:"Значення правильне, але дріб ще можна скоротити."};
+    return{}},[w?String(w):"",m?String(m):"",m?String(d):""]);
+  lines.at(-1).kind="ans";
+  return{rows,lines,start:[0,0],note:""};
+}
+
+/* ---------- стан і збереження ---------- */
+let S={tab:"dec",op:{dec:"all",fr:"all"},run:{},hist:[]},stored=true,view="work",askOp=null;
+try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&Array.isArray(d.hist)&&d.run&&TABN[d.tab]&&d.op)S=d}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){stored=false}}
+const startRun=(tab,op)=>{S.op[tab]=op;S.run[tab]=series(tab,op)};
+
+/* ---------- показ завдання ---------- */
+const fhtml=x=>(x[0]?x[0]:"")+`<span class="fr"><span>${x[1]}</span><span>${x[2]}</span></span>`;
+function open(){
+  if(!S.run[S.tab])startRun(S.tab,S.op[S.tab]||"all");
+  RUN=S.run[S.tab];
+  document.querySelectorAll("nav button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===S.tab&&view==="work"));
+  $("bRes").setAttribute("aria-pressed",view==="res");
+  $("work").hidden=view!=="work";$("results").hidden=view==="work";
+  askOp=null;$("ask").hidden=true;
+  if(view==="res")return showResults(false);
+  const t=RUN.tasks[RUN.i];
+  T=S.tab==="dec"?buildDec(t):buildFr(t);
+  $("prob").innerHTML=S.tab==="dec"?`${dec(t.a,t.da)} ${SG[t.op]} ${dec(t.b,t.db)}`:`${fhtml(t.a)} ${SG[t.op]} ${fhtml(t.b)}`;
+  $("note").textContent=T.note;$("note").hidden=!T.note;
+  cur=T.start;typed=null;board();layout();paint();state();
+}
+function slot(r,i,cls=""){
+  const b=el("button",{type:"button",className:"slot "+cls});b.dataset.r=r;b.dataset.i=i;
+  b.onclick=()=>sel(r,i);b.onfocus=()=>{if(!RUN.done&&(!cur||cur[0]!==r||cur[1]!==i)){cur=[r,i];paint()}};
+  T.rows[r].s[i].el=b;return b;
+}
+function board(){
+  const B=$("board");B.textContent="";
+  if(T.lines){
+    const w=el("div",{className:"frs"});
+    T.lines.forEach((L,r)=>{
+      const x=el("div",{className:"fx"}),eqs=el("span",{textContent:"="});let k=0;
+      const F=p=>el("div",{className:"f"},el("div",{className:"p"},p?String(p[0]):slot(r,k++)),el("i"),el("div",{className:"p"},p?String(p[1]):slot(r,k++)));
+      x.append(eqs);
+      if(L.kind==="two")x.append(F(L.fa),L.sg,F(L.fb));
+      else if(L.kind==="one")x.append(el("div",{className:"f"},el("div",{className:"p"},slot(r,0),"·",slot(r,1)),el("i"),el("div",{className:"p"},slot(r,2),"·",slot(r,3))));
+      else if(L.kind==="res")x.append(F());
+      else x.append(slot(r,k++,"w"),F());
+      w.append(el("div",{className:"fl"},el("span",{textContent:L.tag}),x));
+    });
+    B.append(w);return;
+  }
+  const g=el("div",{className:"grid"});g.style.gridTemplateColumns=`repeat(${T.cols},var(--c))`;
+  const at=(e,r,c,n=1,h=1)=>{e.style.gridArea=`${r} / ${c+1} / span ${h} / span ${n}`;g.append(e)};
+  T.fix.forEach(f=>at(el("span",{textContent:f.x,className:f.cm?"cm":""}),f.r,f.c));
+  T.sg.forEach(s=>at(el("span",{textContent:s.x,className:"sg"}),s.r,s.c));
+  T.rows.forEach((w,r)=>w.s.forEach((s,i)=>at(slot(r,i),s.r,s.c)));
+  T.rule.forEach(s=>at(el("div",{className:"rule"}),s.r,s.c,s.n));
+  if(T.vr)at(el("div",{className:"vr"}),T.vr.r,T.vr.c,1,T.vr.n);
+  if(T.car)for(let i=0;i<T.carN;i++){const b=el("button",{type:"button",className:"car",ariaLabel:"Позначка над цифрою"});b.textContent=RUN.car[i]?T.car:"";b.onclick=()=>{if(RUN.done)return;RUN.car[i]=!RUN.car[i];b.textContent=RUN.car[i]?T.car:"";save()};at(b,1,1+i)}
+  B.append(g);
+}
+function layout(){
+  if(!T||view!=="work")return;
+  const s=$("sheet"),wide=innerWidth>=700,st=s.style;
+  let c=36;
+  if(T.cols)c=Math.max(28,Math.min(52,Math.floor((s.clientWidth-16)/T.cols),wide?Math.floor((innerHeight-270)/T.nr):38));
+  st.setProperty("--c",c+"px");
+  const a=s.getBoundingClientRect(),b=$("board").getBoundingClientRect();
+  st.setProperty("--ox",(b.left-a.left)%c+"px");st.setProperty("--oy",(b.top-a.top)%c+"px");
+}
+function paint(){
+  T.rows.forEach((w,r)=>w.s.forEach((s,i)=>{
+    const v=val(r,i),c=RUN.c[r]===i,on=!RUN.done&&cur&&cur[0]===r&&cur[1]===i;
+    s.el.textContent=v;s.el.classList.toggle("cm",c);s.el.classList.toggle("cur",!!on);s.el.classList.toggle("good",RUN.done&&!!v);
+    s.el.ariaLabel=`Рядок ${r+1}, клітинка ${i+1}: ${v||"порожня"}${c?", після неї кома":""}`;
+  }));
+  $("now").textContent=RUN.done?"":cur?T.rows[cur[0]].label:T.rows[0].label;
+  $("now").hidden=RUN.done;
+  document.querySelector('[data-k=","]').disabled=!(cur&&T.rows[cur[0]].comma);
+}
+function state(){
+  $("steps").replaceChildren(...RUN.tasks.map((_,i)=>{const m=RUN.marks[i],now=i===RUN.i&&!m;
+    return el("li",{className:m||(now?"now":""),textContent:m==="ok"?"✓":m==="fix"?"↻":m==="no"?"✕":i+1,ariaLabel:`Завдання ${i+1}: ${m==="ok"?"правильно одразу":m==="fix"?"виправлено":m==="no"?"показано розв’язок":now?"зараз":"попереду"}`})}));
+  $("ops").replaceChildren(...["all","add","sub","mul","div"].map(o=>{const b=el("button",{type:"button",textContent:o==="all"?"Усі":SG[o],ariaLabel:OPN[o]});b.setAttribute("aria-pressed",RUN.op===o);b.onclick=()=>askNew(o);return b}));
+  $("pad").hidden=RUN.done;$("bNext").hidden=RUN.done;$("kb").hidden=RUN.done;
+  $("bNext").textContent=S.tab==="dec"?"Наступний рядок":"Наступна клітинка";
+  $("bShow").hidden=RUN.done||!RUN.err;
+  $("bGo").textContent=!RUN.done?"Перевірити":RUN.i===N-1?"До результату":"Наступне завдання";
+  if(RUN.done){const m=RUN.marks[RUN.i];say(m==="ok"?"Правильно з першої спроби!":m==="fix"?"Тепер усе правильно.":"Ось правильний запис. Пройди його рядок за рядком.",m==="no"?"":"good")}else say("");
+}
+function say(t,c=""){const m=$("msg");m.textContent=t;m.className=c;m.hidden=!t}
+
+/* ---------- введення ---------- */
+function sel(r,i){if(RUN.done)return;cur=[r,i];typed=null;paint();T.rows[r].s[i].el.focus({preventScroll:true});T.rows[r].s[i].el.scrollIntoView({block:"nearest"})}
+const unbad=r=>T.rows[r].s.forEach(s=>s.el.classList.remove("bad"));
+function setC(r,i){if(RUN.c[r]===i)delete RUN.c[r];else RUN.c[r]=i}
+function key(k){
+  if(RUN.done)return;
+  if(!cur){say("Спершу торкнись клітинки, з якої почнеш.");return}
+  const[r,i]=cur,w=T.rows[r],id=r+"_"+i,fr=!!T.lines;
+  if(/^\d$/.test(k)){
+    unbad(r);
+    if(fr){const v=val(r,i);RUN.v[id]=typed===i&&v.length<3&&v!=="0"?v+k:k;typed=i}
+    else{RUN.v[id]=k;typed=i;const j=i+w.dir;if(w.s[j])cur=[r,j]}
+  }else if(k===","){
+    if(!w.comma)return;unbad(r);
+    /* щойно після цифри кома стає поруч із нею; у вибраній клітинці вмикається й вимикається */
+    if(typed!==null){const j=w.dir>0?typed:typed-1;if(j>=0)RUN.c[r]=j}
+    else if(val(r,i)||w.dir<0)setC(r,i);else if(i>0)setC(r,i-1);
+  }else if(k==="del"){
+    unbad(r);typed=null;
+    if(val(r,i)){if(fr&&val(r,i).length>1){RUN.v[id]=val(r,i).slice(0,-1);typed=i}else delete RUN.v[id]}
+    else if(RUN.c[r]===i)delete RUN.c[r];
+    else if(w.dir>0&&!fr&&RUN.c[r]===i-1)delete RUN.c[r];
+    else{const j=i-w.dir;if(w.s[j]){cur=[r,j];if(!fr)delete RUN.v[r+"_"+j]}}
+  }
+  save();paint();
+  const e=T.rows[cur[0]].s[cur[1]].el;if(document.activeElement?.classList.contains("slot"))e.focus({preventScroll:true});
+}
+function next(){
+  if(RUN.done)return;if(!cur)return sel(0,0);
+  let[r,i]=cur;
+  if(T.lines){if(i+1<T.rows[r].s.length)return sel(r,i+1);r=(r+1)%T.rows.length;return sel(r,0)}
+  r=T.next?T.next(r):(r+1)%T.rows.length;
+  const w=T.rows[r];let j=w.dir<0?w.s.length-1:0;
+  while(w.dir>0&&val(r,j)&&w.s[j+1])j++;
+  sel(r,j);
+}
+function arrow(dx,dy){
+  if(RUN.done)return;if(!cur)return sel(0,0);
+  const all=T.rows.flatMap((w,r)=>w.s.map((s,i)=>({r,i,b:s.el.getBoundingClientRect()}))),m=T.rows[cur[0]].s[cur[1]].el.getBoundingClientRect();
+  const mid=b=>[b.left+b.width/2,b.top+b.height/2],[x,y]=mid(m);let best,bd=1e9;
+  for(const o of all){const[a,b]=mid(o.b),f=(a-x)*dx+(b-y)*dy,g=Math.abs((a-x)*dy)+Math.abs((b-y)*dx);if(f<8||(dx&&g>f))continue;const d=f+g*3;if(d<bd){bd=d;best=o}}
+  if(best)sel(best.r,best.i);
+}
+function check(){
+  if(RUN.done)return advance();
+  T.rows.forEach((_,r)=>unbad(r));
+  const res=T.rows.map((w,r)=>w.check(r)),b=res.findIndex(x=>x.bad),e=res.findIndex(x=>x.miss);
+  /* помилка в рядку тягне за собою наступні, тому показуємо лише першу */
+  if(b>=0&&(e<0||b<e||T.rows.length>4)){
+    RUN.err=true;res[b].bad.forEach(i=>T.rows[b].s[i].el.classList.add("bad"));
+    sel(b,T.rows[b].dir<0?Math.max(...res[b].bad):Math.min(...res[b].bad));
+    state();say(res[b].m,"err");save();return;
+  }
+  if(e>=0){const w=T.rows[e];if(T.cols&&e===0&&w.dir>0&&!T.start){cur=null;paint()}else sel(e,w.dir<0?w.s.length-1:0);say("Заповни шаблон до кінця: цей рядок ще порожній.");return}
+  finish(RUN.err?"fix":"ok");
+}
+function finish(m){RUN.marks[RUN.i]=m;RUN.done=true;save();paint();state();$("bGo").focus({preventScroll:true})}
+function reveal(){
+  T.rows.forEach((w,r)=>{unbad(r);w.s.forEach((_,i)=>{const x=w.sol[i];if(x)RUN.v[r+"_"+i]=x;else delete RUN.v[r+"_"+i]});if(w.solc!=null)RUN.c[r]=w.solc;else delete RUN.c[r]});
+  finish("no");
+}
+function advance(){
+  if(RUN.i===N-1){
+    const by={};RUN.tasks.forEach((t,i)=>{const o=by[t.op]??=[0,0];o[1]++;if(RUN.marks[i]==="ok")o[0]++});
+    S.hist.push({at:Date.now(),tab:S.tab,op:RUN.op,ok:RUN.marks.filter(x=>x==="ok").length,fix:RUN.marks.filter(x=>x==="fix").length,by});
+    startRun(S.tab,RUN.op);save();view="res";open();showResults(true);return;
+  }
+  Object.assign(RUN,{i:RUN.i+1,v:{},c:{},car:{},err:false,done:false});save();open();scrollTo(0,0);
+}
+function askNew(o){
+  if(o===RUN.op)return;
+  if(!RUN.marks.length&&!Object.keys(RUN.v).length){startRun(S.tab,o);save();return open()}
+  askOp=o;$("askT").textContent=`Почати нову серію (${OPN[o]})? Незавершена серія не потрапить у результати.`;$("ask").hidden=false;layout();
+}
+
+/* ---------- результати ---------- */
+function showResults(fresh){
+  const h=S.hist.filter(x=>x.tab===S.tab),l=h.at(-1);
+  $("sumT").textContent=!l?"Ще немає завершених серій":`${l.ok} з ${N} правильно з першої спроби`;
+  $("sumD").replaceChildren(...(l?Object.entries(l.by).map(([o,[a,n]])=>el("div",{},el("dt",{textContent:OPN[o]}),el("dd",{textContent:`${a}/${n}`}))):[]));
+  const no=l?N-l.ok-l.fix:0;
+  $("sumP").textContent=!l?"Виконай 10 завдань, і тут з’явиться результат.":[l.fix&&`Виправлено після підказки: ${l.fix}.`,no&&`Показано розв’язок: ${no}.`,l.ok===N&&"Жодної помилки за всю серію!"].filter(Boolean).join(" ");
+  $("bMore").textContent=l&&!RUN.marks.length?"Ще 10 завдань":"До завдань";
+  $("histT").textContent=TABN[S.tab]+": усі серії";
+  const all=h.reduce((s,x)=>s+x.ok,0),n=h.length*N;
+  $("histP").textContent=n?`Усього виконано ${n} завдань, одразу правильно ${all} (${Math.round(all/n*100)}%).`:"Результати зберігаються в цьому браузері.";
+  $("histL").replaceChildren(...h.slice(-12).reverse().map(x=>{const b=el("div",{className:"bar"},el("i"),el("i"));b.children[0].style.width=x.ok/N*100+"%";b.children[1].style.width=x.fix/N*100+"%";
+    return el("li",{},el("span",{textContent:new Date(x.at).toLocaleString("uk-UA",{day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+", "+OPN[x.op]}),el("b",{textContent:`${x.ok} з ${N}`}),b)}));
+  $("bClr").hidden=!n;$("bClr").textContent="Стерти результати";$("nostore").hidden=stored;
+  if(fresh){$("sumT").focus({preventScroll:true});scrollTo(0,0)}
+}
+
+/* ---------- події ---------- */
+$("pad").append(...["1","2","3","4","5","del","6","7","8","9","0",","].map(k=>{const b=el("button",{type:"button",textContent:k==="del"?"⌫":k,ariaLabel:k==="del"?"Стерти":k===","?"Кома":k});b.dataset.k=k;b.onclick=()=>key(k);return b}));
+$("side").addEventListener("pointerdown",e=>{if(e.target.closest("button"))e.preventDefault()});
+$("bNext").onclick=next;$("bGo").onclick=check;$("bShow").onclick=reveal;
+$("askY").onclick=()=>{startRun(S.tab,askOp);save();open()};$("askN").onclick=()=>{$("ask").hidden=true;layout()};
+$("bRes").onclick=()=>{view=view==="res"?"work":"res";open()};
+$("bMore").onclick=()=>{view="work";open();scrollTo(0,0)};
+$("bClr").onclick=e=>{if(e.target.textContent.startsWith("Стерти")){e.target.textContent="Натисни ще раз, щоб стерти назавжди";return}S.hist=S.hist.filter(x=>x.tab!==S.tab);save();showResults(false)};
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;save();view=view==="res"?"res":"work";open();b.setAttribute("aria-pressed",true)});
+document.addEventListener("keydown",e=>{
+  if(view!=="work"||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key,s=document.activeElement?.classList.contains("slot")||document.activeElement===document.body;
+  if(/^\d$/.test(k))key(k);else if(k===","||k==="."||e.code==="NumpadDecimal")key(",");
+  else if(k==="Backspace"||k==="Delete")key("del");
+  else if(k==="ArrowLeft")arrow(-1,0);else if(k==="ArrowRight")arrow(1,0);else if(k==="ArrowUp")arrow(0,-1);else if(k==="ArrowDown")arrow(0,1);
+  else if(k==="Enter"&&s)check();else return;
+  e.preventDefault();
+});
+const ro=new ResizeObserver(layout);ro.observe($("sheet"));addEventListener("resize",layout);document.fonts?.ready.then(layout);
+open();save();
+</script>
+</body></html>
