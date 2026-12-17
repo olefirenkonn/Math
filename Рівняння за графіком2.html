@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Рівняння за графіком</title>
+<meta name="claude:search" content="Тренажер з математики для 9 класу: учень дивиться на графік у координатній площині й записує рівняння прямої, параболи або кола. Три розділи, по 5 випадкових прикладів у серії, підказки, розбір помилок і підсумок наприкінці. Синьо-жовтий дизайн, аркуш у клітинку, шаблон рівняння, у який вписують числа. Equation of a line, parabola and circle from a graph, algebra practice quiz.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fff;--ink:#191b4a;--soft:#4d5080;--grid:#c9d8f7;--pen:#2338d8;--red:#c4161f;--ok:#0b6e3b;--side:#ffd23f;--key:#fff;--bar:#2338d8;--go:#2338d8;--goInk:#fff;--step:#ffe58f;--slot:#f2f5ff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#15173a;--ink:#f1f0ff;--soft:#b9bce8;--grid:#2f3470;--pen:#93a5ff;--red:#ff8585;--ok:#6bdca0;--side:#262a66;--key:#363b85;--bar:#0d0f2b;--go:#ffd23f;--goInk:#191b4a;--step:#1b1e4d;--slot:#23275a}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#15173a;--ink:#f1f0ff;--soft:#b9bce8;--grid:#2f3470;--pen:#93a5ff;--red:#ff8585;--ok:#6bdca0;--side:#262a66;--key:#363b85;--bar:#0d0f2b;--go:#ffd23f;--goInk:#191b4a;--step:#1b1e4d;--slot:#23275a}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.m{font-family:"STIX Two Text",Georgia,serif;white-space:nowrap}
+.m sup{font-size:.68em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 .12em}
+.fr span:first-child{border-bottom:1.5px solid;padding:0 .2em .06em}.fr span:last-child{padding:.06em .2em 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#nojs{padding:32px 20px;max-width:520px;margin:0 auto}
+#nojs h2{font-size:26px;margin-bottom:12px}#nojs p+p{margin-top:12px}
+#nojs~header nav,#nojs~main{display:none!important}
+</style>
+<div id="nojs"><h2>Відкрий тренажер за посиланням</h2>
+<p>Це лише перегляд файлу: iPhone показує в ньому сторінку, але не запускає завдання.</p>
+<p>Попроси того, хто надіслав файл, дати посилання на тренажер, і відкрий його в Safari.</p></div>
+<script>document.getElementById('nojs').remove()</script>
+
+<style>
+header{background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding:12px max(16px,3vw)}
+h1{font-size:22px;font-weight:700;line-height:1.1}
+nav{display:flex;gap:6px}
+nav button{display:flex;align-items:center;gap:8px;padding:0 14px;background:none;color:#fff;font-weight:500}
+@media(hover:hover){nav button:hover{background:#ffffff22}}
+nav button[aria-pressed=true]{background:#ffd23f;color:#191b4a}
+nav :focus-visible{outline-color:#fff}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+@media(max-width:480px){nav{width:100%}nav button{flex:1;justify-content:center;padding:0 4px;gap:6px}}
+</style>
+<header>
+<h1>Рівняння за графіком</h1>
+<nav aria-label="Розділи">
+<button id="t-line" data-tab="line"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 21 4"/></svg>Пряма</button>
+<button id="t-par" data-tab="par"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3C7 26 17 26 20 3"/></svg>Парабола</button>
+<button id="t-circ" data-tab="circ"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>Коло</button>
+</nav>
+</header>
+
+<style>
+#work{flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
+#sheet{display:grid;place-items:start center;padding:12px}
+#plot{display:block;width:100%;max-width:min(680px,calc(100vh - 100px));max-width:min(680px,calc(100dvh - 100px));aspect-ratio:1;position:sticky;top:12px}
+#side{background:var(--side);padding:18px 16px 28px;display:flex;flex-direction:column;gap:14px}
+#side>*{width:100%;max-width:560px;margin-inline:auto}
+@media(min-width:680px){#work{grid-template-columns:minmax(0,1.12fr) minmax(320px,1fr)}#side{padding:26px clamp(16px,3vw,48px);justify-content:center}}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0}
+.steps li{flex:1;height:34px;border-radius:6px;display:grid;place-items:center;font-weight:500;background:var(--step);color:var(--ink)}
+.steps .now{background:var(--ink);color:var(--paper)}
+.steps .ok{background:var(--key);color:var(--ok)}
+.steps .shown,.steps .bad{background:var(--key);color:var(--red)}
+h2{font-size:21px;line-height:1.2}
+#forms{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+#forms button{background:none;box-shadow:inset 0 0 0 1.5px var(--ink);padding:0 14px;font-size:18px}
+#forms button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 7px;background:var(--paper);border-radius:8px;padding:16px 12px;font:500 clamp(21px,3.2vw,27px)/1.2 "STIX Two Text",Georgia,serif}
+#eq>span{display:inline-flex;align-items:center;gap:5px;white-space:pre}
+#eq sup{font-size:.62em;line-height:0}
+#eq input{width:calc(var(--n,1)*.56em + 1.5em);height:50px;padding:0 4px;text-align:center;-webkit-appearance:none;appearance:none;color:var(--ink);border:2px solid var(--soft);border-radius:7px;background:var(--slot);font:inherit}
+#eq input:focus{outline:0;border-color:var(--pen);box-shadow:0 0 0 2px var(--pen)}
+#eq input::placeholder{color:var(--soft);opacity:.75;font-style:italic;font-weight:400}
+#pre{min-height:38px;display:flex;align-items:center;gap:8px;padding-top:4px}
+#pre .m{font-size:21px}
+#pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#pad button{background:var(--key);font:500 21px "STIX Two Text",Georgia,serif;padding:0}
+#pad button:active{background:var(--ink);color:var(--paper)}
+#pad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;display:block;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{flex:1 1 150px;padding:0 16px;font-weight:500;min-height:50px}
+.go{background:var(--go);color:var(--goInk)}
+#work .row button{flex:1 1 110px}#work #go{flex-basis:100%}
+#new{display:flex;align-items:center;justify-content:center;gap:8px}#new svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.alt{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+#msg{background:var(--paper);border-radius:8px;padding:14px 16px}
+#msg b{display:block;font-weight:700;margin-bottom:2px}
+#msg .bad{color:var(--red)}#msg .good{color:var(--ok)}
+#msg p+p{margin-top:8px}#msg p+.ans{margin-top:0}
+#msg ol{margin:2px 0 0;padding-left:22px}#msg li+li{margin-top:4px}#msg sub{font-size:.7em;line-height:0}
+#msg .ans{font-size:23px}
+#msg .m{white-space:normal}
+@media(max-height:500px){#side{justify-content:flex-start;gap:8px;padding-block:12px}#ask{display:none}#pad{grid-template-columns:repeat(8,minmax(0,1fr))}}
+@media(max-width:679px){
+header{padding:4px 10px}h1,#ask{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav{width:100%}nav button{flex:1;justify-content:center;padding:0 4px;gap:6px}
+#work{position:relative;grid-template-rows:auto 1fr}
+#sheet{position:sticky;top:0;z-index:1;background:var(--paper);padding:4px 46px 4px 6px}
+#plot{position:static;max-width:max(205px,calc(100vh - 372px));max-width:max(205px,calc(100dvh - 372px))}
+#steps{position:absolute;z-index:2;top:10px;right:8px;width:32px;flex-direction:column;margin:0}
+#steps li{flex:none;height:32px}#steps .ok,#steps .shown,#steps .bad{background:var(--slot)}
+#side{padding:8px 10px max(10px,env(safe-area-inset-bottom));gap:8px}
+#side>div:empty{display:none}
+#forms{margin:0;flex-wrap:nowrap}#forms button{flex:1;padding:0 4px;font-size:17px}
+#eq{padding:7px 8px;gap:6px 4px;font-size:20px}#eq>span{gap:3px}#eq input{height:44px;width:calc(var(--n,1)*.56em + 1.25em)}
+#pre{min-height:26px;padding:0}#pre .m{font-size:19px}
+#pad{grid-template-columns:repeat(8,minmax(0,1fr));gap:5px}#pad .wide{grid-column:span 2}
+#side .row{position:sticky;bottom:0;z-index:1;flex-wrap:nowrap;gap:6px;background:var(--side);padding:4px 0 max(6px,env(safe-area-inset-bottom));margin-bottom:-10px}
+#work .row button{flex:1 1 0;padding:0 4px;min-height:46px;font-size:15px}#work #go{flex:1.25 1 0}#new{gap:5px}#new svg{width:17px;height:17px}
+#msg{order:1;padding:10px 12px;font-size:15px}
+#work.seen #plot{max-width:max(190px,calc(100vh - 430px));max-width:max(190px,calc(100dvh - 430px))}
+.row{order:2}.fb #msg,.st #msg{order:0}.fb #pad,.fb #pre{display:none}
+}
+@media(max-width:340px){#pad{gap:3px}#eq{font-size:18px}}
+</style>
+<main id="work">
+<div id="sheet"><svg id="plot" role="img"></svg></div>
+<section id="side">
+<ol class="steps" id="steps" aria-label="Приклади серії"></ol>
+<div><h2 id="ask"></h2><div id="forms" role="group" aria-label="Шаблон рівняння"></div></div>
+<div id="box"><div id="eq"></div>
+<div id="pre" aria-live="off"></div></div>
+<div id="pad" role="group" aria-label="Математична клавіатура"></div>
+<div id="msg" role="status" hidden></div>
+<div class="row"><button class="go" id="go">Перевірити</button><button class="alt" id="help">Підказка</button><button class="alt" id="new" aria-label="Оновити: нові 5 прикладів"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>Оновити</button></div>
+</section>
+</main>
+
+<style>
+#done{flex:1;display:flex;flex-direction:column}
+.top{background:var(--side);padding:clamp(24px,4vw,48px) max(16px,4vw)}
+.top>div,.list{max-width:1180px;margin-inline:auto}
+.top>div{display:grid;gap:18px 48px;align-items:center}
+.score{font-weight:700;font-size:clamp(64px,12vw,120px);line-height:.95;white-space:nowrap}
+.score small{font-size:.4em;font-weight:500}
+.top h2{font-size:26px;outline:0}
+.top p{margin-top:6px;max-width:60ch}
+.top .row{margin-top:18px}.top .row button{flex:0 1 auto}
+@media(min-width:680px){.top>div{grid-template-columns:auto minmax(0,1fr)}}
+.band{padding:24px max(16px,4vw) 48px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px 20px;list-style:none;padding:0}
+.list svg{display:block;width:100%;max-width:300px;aspect-ratio:1}
+.list .m{font-size:20px;display:block;margin-top:8px;white-space:normal}
+.list p{font-size:15px}.list .ok{color:var(--ok);font-weight:500}.list .shown,.list .bad{color:var(--red);font-weight:500}
+.list .was .m{display:inline;font-size:17px}
+</style>
+<main id="done" hidden>
+<div class="top"><div><div class="score" id="score"></div><div><h2 id="dh" tabindex="-1"></h2><p id="dp"></p><p id="dt"></p>
+<div class="row"><button class="go" id="again">Нові 5 прикладів</button></div></div></div></div>
+<div class="band"><ol class="list" id="list"></ol></div>
+</main>
+
+<script>
+{
+/* ---------- математика ---------- */
+const EPS=1e-7, ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[ri(0,a.length-1)], nz=n=>pick([-1,1])*ri(1,n);
+const norm=s=>s.replace(/[хХX]/g,'x').replace(/[уУY]/g,'y').replace(/[-–—]/g,'−').replace(/\^2/g,'²').replace(/[·×]/g,'*').replace(/[:÷]/g,'/');
+const add=(p,q,k=1)=>{const r={...p};for(const i in q){r[i]=(r[i]||0)+k*q[i];if(Math.abs(r[i])<1e-10)delete r[i]}return r};
+const mul=(p,q)=>{let r={};for(const i in p)for(const j in q){const a=+i[0]+ +j[0],b=+i[1]+ +j[1];if(a>4||b>4)throw'Надто високий степінь.';r=add(r,{[''+a+b]:p[i]*q[j]})}return r};
+function parse(raw){
+  const s=norm(raw).replace(/\s/g,'').replace(/−/g,'-').replace(/²/g,'^2').replace(/,/g,'.');
+  if(!s)throw'Спочатку запиши рівняння.';
+  const bad=s.match(/[^0-9xy+\-*/^().=]/);if(bad)throw`Символ «${bad[0].replace(/[<&]/g,'')}» тут не підходить. Потрібні лише x, y, числа та знаки дій.`;
+  if(/[xy)]\d/.test(s))throw'Число стоїть одразу після літери або дужки. Квадрат постав кнопкою x².';
+  const parts=s.split('=');
+  if(parts.length<2)throw'У рівнянні має бути знак «=».';
+  if(parts.length>2)throw'Знак «=» має бути один.';
+  const side=t=>{let i=0;
+    const expr=()=>{let r={},k=1;if(t[i]==='+'||t[i]==='-')k=t[i++]==='-'?-1:1;r=add(r,term(),k);while(t[i]==='+'||t[i]==='-'){k=t[i++]==='-'?-1:1;r=add(r,term(),k)}return r};
+    const term=()=>{let r=pow();for(;;){const c=t[i];
+      if(c==='*'){i++;r=mul(r,sg())}
+      else if(c==='/'){i++;const d=sg();if(Object.keys(d).some(k=>k!=='00'))throw'Ділити можна лише на число.';if(!d['00'])throw'На нуль ділити не можна.';r=mul(r,{'00':1/d['00']})}
+      else if(c&&/[0-9xy(.]/.test(c))r=mul(r,pow());
+      else return r}};
+    const sg=()=>{if(t[i]==='-'){i++;return mul({'00':-1},pow())}return pow()};
+    const pow=()=>{let b=atom();while(t[i]==='^'){i++;const m=/^\d/.exec(t.slice(i));if(!m)throw'Після «^» має бути показник степеня.';i++;const n=+m[0];if(n>4)throw'Надто високий степінь.';let r={'00':1};for(let j=0;j<n;j++)r=mul(r,b);b=r}return b};
+    const atom=()=>{const c=t[i];if(c==='x'){i++;return{'10':1}}if(c==='y'){i++;return{'01':1}}
+      if(c==='('){i++;const r=expr();if(t[i]!==')')throw'Не вистачає закритої дужки.';i++;return r}
+      const m=/^(\d+(\.\d+)?|\.\d+)/.exec(t.slice(i));if(!m)throw'Рівняння не дописане: перевір знаки та дужки.';i+=m[0].length;return +m[0]?{'00':+m[0]}:{}};
+    if(!t)throw'По обидва боки від «=» має щось стояти.';
+    const r=expr();if(i<t.length)throw t[i]===')'?'Зайва закрита дужка.':'Рівняння не дописане: перевір знаки та дужки.';return r};
+  return add(side(parts[0]),side(parts[1]),-1)}
+const same=(p,q)=>{const k=Object.keys(q).sort((a,b)=>Math.abs(q[b])-Math.abs(q[a]))[0],r=(p[k]||0)/q[k];return Math.abs(r)>EPS&&[...new Set([...Object.keys(p),...Object.keys(q)])].every(i=>Math.abs((p[i]||0)/r-(q[i]||0))<1e-6)};
+
+/* ---------- запис ---------- */
+const num=v=>{for(let q=1;q<=6;q++){const p=Math.round(v*q);if(Math.abs(p/q-v)<1e-9)return(p<0?'−':'')+Math.abs(p)+(q>1?'/'+q:'')}return String(+v.toFixed(3)).replace('-','−').replace('.',',')};
+const co=v=>v===1?'':v===-1?'−':num(v), tail=v=>v?(v>0?'+':'−')+num(Math.abs(v)):'';
+const canon=t=>t.k==='line'?(t.v!=null?'x='+num(t.v):'y='+(t.m?co(t.m)+'x'+tail(t.b):num(t.b))):
+  t.k==='par'?'y='+co(t.a)+(t.m?`(x${tail(-t.m)})²`:'x²')+tail(t.n):
+  (t.a?`(x${tail(-t.a)})²`:'x²')+'+'+(t.b?`(y${tail(-t.b)})²`:'y²')+'='+num(t.r2);
+const open=t=>'y='+co(t.a)+'x²'+(t.m?(-2*t.a*t.m>0?'+':'−')+co(Math.abs(2*t.a*t.m))+'x':'')+tail(t.a*t.m*t.m+t.n);
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const html=raw=>norm(raw).replace(/\s/g,'').replace(/[<>&"']/g,'').replace(/−/g,(c,i,s)=>!i||/[(=*/]/.test(s[i-1])?'−':' − ').replace(/\+/g,' + ').replace(/=/g,' = ').replace(/\*/g,' · ').replace(/(\d+)\/(\d+)/g,(_,a,b)=>frac(a,b)).replace(/[xy]/g,'<i>$&</i>').replace(/²/g,'<sup>2</sup>').replace(/\^(\d)/g,'<sup>$1</sup>');
+const M=raw=>`<span class="m">${html(raw)}</span>`, W=h=>`<span class="m">${h}</span>`;
+const br=v=>v<0?`(${num(v)})`:num(v), nf=v=>num(v).replace(/(\d+)\/(\d+)/,(_,a,b)=>frac(a,b));
+const pt=(n,p)=>W(`<i>${n}</i>(${num(p[0])}; ${num(p[1])})`);
+
+/* ---------- шаблони: між | | назва клітинки ---------- */
+const sumup=a=>a.filter(([c])=>c).map(([c,x])=>(c>0?'+':'')+(x?co(c)+x:num(c))).join('').replace(/^\+/,'')||'0';
+const FORMS={
+ line:[['y = kx + b','y = |k|x + |b',([m,b])=>canon({k:'line',m,b})],['x = c','x = |c',([v])=>canon({k:'line',v})]],
+ par:[['y = a(x − m)² + n','y = |a|(x − |m|)² + |n',([a,m,n])=>canon({k:'par',a,m,n})],['y = ax² + bx + c','y = |a|x² + |b|x + |c',([a,b,c])=>'y='+sumup([[a,'x²'],[b,'x'],[c]])]],
+ circ:[['(x − a)² + (y − b)² = R²','(x − |a|)² + (y − |b|)² = |R²',([a,b,r2])=>canon({k:'circ',a,b,r2})]]};
+const val=s=>{const m=/^(−?)(\d+(?:,\d+)?)(?:\/(\d+))?$/.exec(s);if(!m||m[3]&&!+m[3])return null;return((m[1]?-1:1)*+m[2].replace(',','.')/(m[3]||1))||0};
+const txt=h=>h?`<span>${letters(h)}</span>`:'';
+const letters=h=>h.replace(/[a-zA-Z]/g,'<i>$&</i>').replace(/²/g,'<sup>2</sup>');
+
+/* ---------- приклади ---------- */
+const GEN={
+ line:[
+  ()=>{const m=pick([-1,1]),b=nz(4);return{m,b,p:[[0,b],[2,b+2*m]]}},
+  ()=>{const m=pick([-3,-2,2,3]),b=nz(4);return{m,b,p:[[0,b],[1,b+m]]}},
+  ()=>{const c=nz(6);return pick([0,1])?{v:c,p:[[c,-3],[c,4]]}:{m:0,b:c,p:[[-4,c],[3,c]]}},
+  ()=>{const[p,q]=pick([[1,2],[3,2],[1,3],[2,3]]),s=pick([-1,1]),b=nz(4);return{m:s*p/q,b,p:[[0,b],[q,b+s*p]]}},
+  ()=>{const p=pick([-3,-1,1,3]),x=pick([-3,-1,1,3]),y=ri(-4,4),b=y-p*x/2;return Math.abs(b)>6?GEN.line[4]():{m:p/2,b,p:[[x,y],[x+2,y+p]]}}],
+ par:[[1,0,1],[1,1,0],[1,1,1],[2,1,1],[.5,1,1]].map(([A,m1,n1])=>()=>{const s=pick([-1,1]),a=s*A,m=m1?nz(4):0,n=n1?-s*(pick([0,0,1])?-ri(1,3):ri(1,5)):0,d=(A<1?2:1)*(m>0?-1:1);return{a,m,n,p:[[m,n],[m+d,n+a*d*d]]}}),
+ circ:[
+  ()=>circ(0,0,ri(2,6)),
+  ()=>pick([0,1])?circ(nz(4),0,ri(2,4)):circ(0,nz(4),ri(2,4)),
+  ()=>circ(nz(4),nz(4),ri(2,4)),
+  ()=>circ(nz(4),nz(4),ri(2,4)),
+  ()=>{const[a,b]=[nz(4),nz(4)],[c,d]=pick([[1,2],[2,1],[1,3],[3,1],[2,3],[3,2]]),e=pick([-1,1]),f=pick([-1,1]);return{a,b,r2:c*c+d*d,p:[[a,b],[a+c*e,b+d*f]]}}]};
+function circ(a,b,r){const d=pick([[1,0],[-1,0],[0,1],[0,-1]]);return{a,b,r2:r*r,p:[[a,b],[a+d[0]*r,b+d[1]*r]]}}
+// останні 3 серії кожного розділу, щоб завдання не повторювалися й після перезапуску
+const KEY='graph-eq-past',past={line:[],par:[],circ:[]};
+try{localStorage.removeItem('graph-eq-2');const d=JSON.parse(localStorage.getItem(KEY));for(const k in past)if(Array.isArray(d?.[k]))past[k]=d[k]}catch{}
+const make=k=>{const seen=new Set(past[k]);const s={i:0,end:false,q:GEN[k].map(g=>{let t,n=0;do t={k,...g()};while(seen.has(canon(t))&&n++<40);seen.add(canon(t));return{t,f:0,v:FORMS[k].map(f=>f[1].split('|').filter((_,i)=>i%2).map(()=>'')),tries:[],hint:false,st:'',tags:[]}})};past[k]=[...s.q.map(e=>canon(e.t)),...past[k]].slice(0,15);try{localStorage.setItem(KEY,JSON.stringify(past))}catch{}return s};
+
+/* ---------- розбір помилок: [мітка, текст] ---------- */
+const eq=(a,b)=>Math.abs(a-b)<1e-6;
+function why(t,P){
+  const g=k=>P[k]||0,keys=Object.keys(P),deg=Math.max(0,...keys.map(k=>+k[0]+ +k[1]));
+  if(!deg)return['Запис рівняння',keys.length?'Ця рівність не виконується для жодної точки.':'Ця рівність правильна для всіх точок площини, тому графіка не задає.'];
+  if(t.k==='line'){
+    if(deg>1)return['Вид рівняння','Для прямої x та y мають бути лише в першому степені.'];
+    if(t.v!=null)return g('01')?['Вертикальна пряма','Пряма вертикальна: в усіх її точок однакова абсциса, а y будь-який. Обери шаблон x = c.']:['Вертикальна пряма','Напрям правильний. Перевір, у якій точці пряма перетинає вісь x.'];
+    if(!g('01'))return['Горизонтальна пряма',t.m?'Таке рівняння задає вертикальну пряму, а ця похила. Обери шаблон y = kx + b.':'Пряма горизонтальна: в усіх її точок однакова ордината. Обери шаблон y = kx + b.'];
+    const m=-g('10')/g('01'),b=-g('00')/g('01');
+    if(!t.m)return eq(m,0)?['Горизонтальна пряма','Напрям правильний. Перевір, у якій точці пряма перетинає вісь y.']:['Горизонтальна пряма','Пряма горизонтальна, отже, її кутовий коефіцієнт дорівнює нулю.'];
+    if(!eq(m,t.m)&&Math.abs(m-t.m)<.02)return['Дробові коефіцієнти','Майже: k тут нескінченний десятковий дріб. Запиши його звичайним дробом, наприклад 2/3.'];
+    if(eq(m,t.m))return['Число b','Нахил правильний, але пряма зсунута. Перевір b: це ордината точки перетину з віссю y.'];
+    if(eq(m,-t.m))return['Знак k',`Перевір знак k. Зліва направо ця пряма ${t.m>0?'зростає, тому k > 0':'спадає, тому k < 0'}.`];
+    if(eq(Math.abs(m*t.m),1))return['Обчислення k','Схоже, k перевернутий: зміну y треба ділити на зміну x.'];
+    return['Обчислення k',(eq(b,t.b)?'Число b правильне. ':'')+'Перевір k: на скільки змінюється y, коли x збільшується на 1?']}
+  if(t.k==='par'){
+    if(deg>2||g('02')||g('11')||!g('01'))return['Вид рівняння','Для цієї параболи y має бути в першому степені, а x — у другому.'];
+    const a=-g('20')/g('01');if(!a)return['Вид рівняння','Без x² це рівняння прямої, а не параболи.'];
+    const b=-g('10')/g('01'),c=-g('00')/g('01'),m=-b/2/a,n=c-b*b/4/a;
+    if(eq(m,-t.m)&&t.m&&eq(n,t.n))return['Знак числа m',`Абсциса вершини — ${num(t.m)}. Мінус у дужках уже є у формулі, тому впиши саму абсцису з її знаком.`];
+    if(!eq(m,t.m)||!eq(n,t.n)){
+      if(eq(m,t.n)&&eq(n,t.m))return['Координати вершини','Координати вершини переплутані місцями: m — абсциса, n — ордината.'];
+      return['Координати вершини',`Вершина твоєї параболи — ${W(`(${num(m)}; ${num(n)})`)}. Порівняй її з вершиною на рисунку.`]}
+    if(a*t.a<0)return['Знак a',`Вершина правильна. Вітки напрямлені ${t.a>0?'вгору, тому a > 0':'вниз, тому a < 0'}.`];
+    return['Число a','Вершина правильна, але ширина інша. Підстав координати точки B, щоб знайти a.']}
+  if(deg>2||g('11')||!g('20')||!eq(g('20'),g('02')))return['Вид рівняння','У рівнянні кола мають бути і x², і y² з однаковими коефіцієнтами.'];
+  const k=g('20'),a=-g('10')/2/k,b=-g('01')/2/k,r2=a*a+b*b-g('00')/k;
+  if(!eq(a,t.a)||!eq(b,t.b)){
+    if(eq(Math.abs(a),Math.abs(t.a))&&eq(Math.abs(b),Math.abs(t.b)))return['Знаки координат центра','Перевір знаки. Мінус у дужках уже є у формулі, тому впиши самі координати центра з їхніми знаками.'];
+    if(eq(a,t.b)&&eq(b,t.a))return['Координати центра','Координати центра переплутані: до x належить абсциса, до y — ордината.'];
+    return['Координати центра',`Центр твого кола — ${W(`(${num(a)}; ${num(b)})`)}. Порівняй його з центром на рисунку.`]}
+  if(r2<=0)return['Квадрат радіуса','Праворуч має стояти додатне число — квадрат радіуса.'];
+  if(eq(r2*r2,t.r2))return['Квадрат радіуса','Центр правильний. Праворуч має бути не радіус, а його квадрат.'];
+  return['Квадрат радіуса','Центр правильний. Перевір радіус: це відстань від центра A до точки B.']}
+
+const HINT={
+ line:t=>t.v!=null||!t.m?'Порівняй координати точок A і B: одна з них однакова. Якщо це абсциса, обери шаблон x = c; якщо ордината, то k = 0.':`Кутовий коефіцієнт: ${W('<i>k</i> = '+frac('<i>y<sub>B</sub></i> − <i>y<sub>A</sub></i>','<i>x<sub>B</sub></i> − <i>x<sub>A</sub></i>'))}. Потім підстав координати точки A, щоб знайти b.`,
+ par:()=>`Точка A — вершина, її координати — це m і n (у шаблоні з дужками). Потім підстав координати точки B у ${W('<i>y</i> = <i>a</i>(<i>x</i> − <i>m</i>)<sup>2</sup> + <i>n</i>')} і знайди a.`,
+ circ:()=>`Точка A — центр кола. Квадрат радіуса: ${W('<i>R</i><sup>2</sup> = (<i>x<sub>B</sub></i> − <i>x<sub>A</sub></i>)<sup>2</sup> + (<i>y<sub>B</sub></i> − <i>y<sub>A</sub></i>)<sup>2</sup>')}.`};
+function solve(t){const[A,B]=t.p,v=(n,x)=>W(`<i>${n}</i> = ${nf(x)}`),par=x=>x<0?`(${nf(x)})`:nf(x),L=a=>`<ol>${a.filter(Boolean).map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  if(t.k==='line'){const see=`На графіку позначено точки ${pt('A',A)} і ${pt('B',B)}.`;
+    if(t.v!=null)return L([see,`Їхні абсциси однакові, тому пряма вертикальна: ${M(canon(t))}.`]);
+    if(!t.m)return L([see,`Їхні ординати однакові, тому пряма горизонтальна: ${v('k',0)}, ${v('b',t.b)}.`]);
+    return L([see,`Знаходимо k: ${W(`<i>k</i> = ${frac('<i>y<sub>B</sub></i> − <i>y<sub>A</sub></i>','<i>x<sub>B</sub></i> − <i>x<sub>A</sub></i>')} = ${frac(`${num(B[1])} − ${br(A[1])}`,`${num(B[0])} − ${br(A[0])}`)} = ${nf(t.m)}`)}.`,
+      A[0]?`Підставляємо точку A: ${W(`${num(A[1])} = ${nf(t.m)} · ${br(A[0])} + <i>b</i>`)}, звідки ${v('b',t.b)}.`:`Точка A лежить на осі y, тому ${v('b',t.b)}.`])}
+  if(t.k==='par'){const d=B[0]-A[0];return L([`Вершина параболи — ${pt('A',A)}, тому ${v('m',t.m)}, ${v('n',t.n)}.`,
+    `Підставляємо точку ${pt('B',B)}: ${W(`${num(B[1])} = <i>a</i>(${num(B[0])} − ${br(A[0])})<sup>2</sup> + ${br(A[1])}`)}.`,
+    (d*d===1?'':`Отже, ${W(`${num(d*d)}<i>a</i> = ${num(B[1]-A[1])}`)}. `)+`Маємо ${v('a',t.a)}.`,t.m?`Якщо розкрити дужки: ${M(open(t))}.`:''])}
+  const x=B[0]-A[0],y=B[1]-A[1];return L([`Центр кола — ${pt('A',A)}, тому ${v('a',t.a)}, ${v('b',t.b)}.`,
+    `Радіус — відстань від A до ${pt('B',B)}: ${W(`<i>R</i><sup>2</sup> = (${num(B[0])} − ${br(A[0])})<sup>2</sup> + (${num(B[1])} − ${br(A[1])})<sup>2</sup> = ${x*x} + ${y*y} = ${t.r2}`)}.`,
+    `Підставляємо у формулу: ${W(`(<i>x</i> − ${br(t.a)})<sup>2</sup> + (<i>y</i> − ${br(t.b)})<sup>2</sup> = ${t.r2}`)}.`])}
+
+/* ---------- рисунок ---------- */
+const L=8;
+function implicit(P,X,Y){const N=160,h=2*L/N,f=[],ks=Object.entries(P).map(([k,c])=>[+k[0],+k[1],c]);let d='';
+  for(let i=0;i<=N;i++){f[i]=[];for(let j=0;j<=N;j++)f[i][j]=ks.reduce((s,[a,b,c])=>s+c*(-L+i*h)**a*(-L+j*h)**b,0)}
+  for(let i=0;i<N;i++)for(let j=0;j<N;j++){const c=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]],o=[];
+    for(let e=0;e<4;e++){const[a,b]=[c[e],c[(e+1)%4]],u=f[a[0]][a[1]],v=f[b[0]][b[1]];if(u>=0!==v>=0){const s=u/(u-v);o.push(X(-L+(a[0]+(b[0]-a[0])*s)*h).toFixed(1)+' '+Y(-L+(a[1]+(b[1]-a[1])*s)*h).toFixed(1))}}
+    for(let e=0;e+1<o.length;e+=2)d+=`M${o[e]}L${o[e+1]}`}
+  return d}
+let uid=0;
+function draw(svg,t,o={}){
+  const S=svg.clientWidth||300,u=S/(2*L+.8),c=S/2,X=x=>c+x*u,Y=y=>c-y*u,id='c'+uid++,a=X(-L),z=X(L),mini=o.mini,step=u>=27?1:2;
+  let h=`<defs><clipPath id="${id}"><rect x="${a}" y="${a}" width="${z-a}" height="${z-a}"/></clipPath></defs><path d="`;
+  for(let i=-L;i<=L;i++)h+=`M${X(i)} ${a}V${z}M${a} ${Y(i)}H${z}`;
+  h+=`" stroke="var(--grid)" fill="none"/><path d="M${a} ${c}H${S-2}M${c} ${z}V2" stroke="var(--ink)" stroke-width="1.6"/><path d="M${S} ${c}l-10 -4v8zM${c} 0l-4 10h8z" fill="var(--ink)"/>`;
+  const halo='paint-order="stroke" stroke="var(--paper)" stroke-width="4" stroke-linejoin="round"';
+  let txt='';
+  if(!mini){for(let i=-L+1;i<L;i++)if(i&&i%step===0)txt+=`<text x="${X(i)}" y="${c+16}" text-anchor="middle">${num(i)}</text><text x="${c-7}" y="${Y(i)+4.5}" text-anchor="end">${num(i)}</text>`;
+    h+=`<g font-size="13" fill="var(--soft)" ${halo}>${txt}<text x="${c-7}" y="${c+16}" text-anchor="end">0</text></g><g font-family="STIX Two Text,serif" font-style="italic" font-size="19" fill="var(--ink)" ${halo}><text x="${S-12}" y="${c-10}">x</text><text x="${c+10}" y="15">y</text></g>`}
+  if(o.mine)h+=`<path clip-path="url(#${id})" d="${implicit(o.mine,X,Y)}" fill="none" stroke="var(--red)" stroke-width="2.4" stroke-linecap="round"/>`;
+  let s;
+  if(t.k==='line')s=t.v!=null?`<path d="M${X(t.v)} ${a}V${z}"`:`<path d="M${X(-L)} ${Y(-L*t.m+t.b)}L${X(L)} ${Y(L*t.m+t.b)}"`;
+  else if(t.k==='circ')s=`<circle cx="${X(t.a)}" cy="${Y(t.b)}" r="${Math.sqrt(t.r2)*u}"`;
+  else{const p=[];for(let x=-L;x<=L+.01;x+=.1){const y=t.a*(x-t.m)**2+t.n;if(Math.abs(y)<14)p.push(X(x).toFixed(1)+' '+Y(y).toFixed(1))}s=`<path d="M${p.join('L')}"`}
+  h+=s+` clip-path="url(#${id})" fill="none" stroke="var(--pen)" stroke-width="${mini?2.6:3.4}"/>`;
+  const[p,q]=t.p;let bg='';const base=h.lastIndexOf(s);
+  t.p.forEach((e,i)=>{h+=`<circle cx="${X(e[0])}" cy="${Y(e[1])}" r="${mini?3.5:6}" fill="var(--pen)" stroke="var(--paper)" stroke-width="${mini?1:2}"/>`;
+    if(!mini){const lab=o.coords?`(${num(e[0])}; ${num(e[1])})`:'',[right,up]=t.k==='line'?[e[0]<=5,!(t.m>0)]:t.k==='par'?[(i?e[0]>p[0]:q[0]<p[0]),t.a<0]:[e[0]>(i?p:q)[0]||(e[0]===(i?p:q)[0]&&e[0]<=0)?e[0]<5:e[0]<-4,e[1]>=(i?p:q)[1]?e[1]<7.3:e[1]<-7];
+      const w=lab?13+lab.length*7.6:12,tx=Math.max(3,Math.min(S-w-3,right?X(e[0])+10:X(e[0])-10-w)),ty=Math.max(17,Math.min(S-6,Y(e[1])+(up?-10:22)));
+      if(lab){bg+=`<rect x="${tx-2}" y="${ty-16}" width="${w}" height="21" rx="3" fill="var(--paper)"/>`}
+      h+=`<text x="${tx}" y="${ty}" font-size="18" font-weight="500" font-family="STIX Two Text,serif" fill="var(--ink)" ${halo}><tspan font-style="italic">${'AB'[i]}</tspan>${lab}</text>`}});
+  svg.setAttribute('viewBox',`0 0 ${S} ${S}`);svg.innerHTML=h.slice(0,base)+bg+h.slice(base)}
+
+/* ---------- стан ---------- */
+const $=i=>document.getElementById(i);
+const NAME={line:['прямої'],par:['параболи'],circ:['кола']};
+let S={tab:'line',s:{line:make('line'),par:make('par'),circ:make('circ')}},warn='';
+const cur=()=>S.s[S.tab],now=()=>cur().q[cur().i];
+const valid=d=>d&&GEN[d.tab]&&['line','par','circ'].every(k=>Array.isArray(d.s?.[k]?.q)&&d.s[k].q.length===5&&d.s[k].q.every(e=>FORMS[k][e.f]&&e.v?.[e.f]&&(e.st||!e.tries.length)));
+
+let act=0,fb=false;const phone=matchMedia('(max-width:679px)'),touch=matchMedia('(pointer:coarse)');
+const F=q=>FORMS[q.t.k][q.f],built=q=>{const v=q.v[q.f].map(val);return v.includes(null)?null:F(q)[2](v)};
+const slots=()=>[...$('eq').querySelectorAll('input')];
+const edit=()=>{if(fb){fb=false;$('side').className='';$('go').textContent='Перевірити'}};
+function template(){const q=now(),f=F(q)[1].split('|');let h='';
+  // кожна клітинка тримається разом зі знаком перед нею, щоб рядок переносився охайно
+  f.forEach((s,i)=>{if(i%2)h+=`<input id="s${(i-1)/2}" type="text" inputmode="none" maxlength="7" autocomplete="off" aria-label="${s}" placeholder="${s}">${f[i+1]?'':'</span>'}`;
+    else{const p=s.split(/ (?=[+=] )/);h+=i?txt(p[0])+(p[1]?'</span><span>'+txt(p[1]):''):'<span>'+txt(s)}});
+  $('eq').innerHTML=h;slots().forEach((e,i)=>{e.value=q.v[q.f][i];e.style.setProperty('--n',Math.max(1,e.value.length))})}
+const focus=i=>{const a=slots();act=Math.max(0,Math.min(a.length-1,i));a[act]?.focus({preventScroll:true});if(a[act])touch.matches?a[act].setSelectionRange(9,9):a[act].select()};
+function preview(){const q=now(),r=built(q);$('pre').innerHTML=r?'<span>Твоє рівняння:</span>'+M(r):''}
+function plot(){if(cur().end)return;const q=now(),last=q.tries.slice(-1)[0];let mine=null;if(last&&q.st!=='ok')try{mine=parse(last)}catch{}
+  draw($('plot'),q.t,{mine,coords:q.hint||q.st});$('plot').setAttribute('aria-label',`Графік ${NAME[S.tab][0]} з позначеними точками A(${num(q.t.p[0][0])}; ${num(q.t.p[0][1])}) і B(${num(q.t.p[1][0])}; ${num(q.t.p[1][1])})`)}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
+  const c=cur();$('work').hidden=c.end;$('done').hidden=!c.end;if(c.end)return finish();
+  const q=now(),t=q.t;
+  $('steps').innerHTML=c.q.map((e,i)=>`<li class="${i===c.i&&!e.st?'now':e.st}"${i===c.i?' aria-current="step"':''} aria-label="Приклад ${i+1}${{ok:', правильно',bad:', неправильно',shown:', розв’язок показано'}[e.st]||''}">${e.st==='ok'?'✓':e.st?'✕':i+1}</li>`).join('');
+  $('ask').textContent=`Склади рівняння ${NAME[S.tab][0]}`;
+  const fs=FORMS[S.tab];$('forms').hidden=fs.length<2||!!q.st;$('forms').innerHTML=fs.map((f,i)=>`<button id="f${i}" data-f="${i}" aria-pressed="${i===q.f}"><span class="m">${letters(f[0])}</span></button>`).join('');
+  $('box').hidden=$('pad').hidden=!!q.st;template();
+  let h='';
+  if(q.st==='ok')h=`<b class="good">Правильно</b><p class="ans">${M(q.tries.slice(-1)[0])}</p>${solve(t)}`;
+  else if(q.st){if(q.st==='bad')h=`<p><b class="bad">Неправильно</b>${why(t,parse(q.tries[0]))[1]} Червоним — графік твого рівняння ${M(q.tries[0])}.</p>`;
+    h+=`<p><b>Правильна відповідь</b></p><p class="ans">${M(canon(t))}</p><p><b>Хід розв’язання</b></p>${solve(t)}`}
+  else{if(warn)h+=`<p>${warn}</p>`;
+    if(q.hint)h+=`<p><b>Підказка</b>${HINT[S.tab](t)}</p>`}
+  $('msg').innerHTML=h;$('msg').hidden=!h;fb=fb&&phone.matches&&!!h&&!q.st;$('side').className=q.st?'st':fb?'fb':'';$('work').className=q.st?'seen':'';
+  $('go').textContent=q.st?(c.i<4?'Наступний приклад':'Підсумок'):fb?'Вписати числа':'Перевірити';
+  $('help').hidden=!!q.st;$('help').textContent=q.hint?'Розв’язок':'Підказка';
+  preview();plot()}
+function finish(){
+  const q=cur().q,ok=q.filter(e=>e.st==='ok'),n=ok.length,hint=ok.filter(e=>e.hint).length,bad=q.filter(e=>e.st==='bad').length,tags=[...new Set(q.flatMap(e=>e.tags))];
+  $('score').innerHTML=`${n} <small>з 5</small>`;
+  $('dh').textContent=`Серію завершено: рівняння ${NAME[S.tab][0]}`;
+  $('dp').textContent=n===5&&!hint?'Усі рівняння складено правильно й без підказок.':[`Правильно: ${n}`+(hint?`, з них з підказкою: ${hint}`:''),bad?`Неправильно: ${bad}`:'',5-n-bad?`Показано розв’язок: ${5-n-bad}`:''].filter(Boolean).join('. ')+'.';
+  $('dt').textContent=tags.length?'Варто повторити: '+tags.map(s=>s[0].toLowerCase()+s.slice(1)).join(', ')+'.':'';
+  $('list').innerHTML=q.map(e=>`<li><svg aria-hidden="true"></svg>${M(canon(e.t))}<p class="${e.st}">${{ok:'Правильно'+(e.hint?', з підказкою':''),bad:'Неправильно',shown:'Показано розв’язок'}[e.st]}</p>${e.st==='bad'?`<p class="was">Твоя відповідь: ${M(e.tries[0])}</p>`:''}</li>`).join('');
+  minis()}
+const minis=()=>cur().end&&[...$('list').querySelectorAll('svg')].forEach((s,i)=>draw(s,cur().q[i].t,{mini:1}));
+
+/* ---------- дії ---------- */
+const KEYS=['1','2','3','4','5','6','7','8','9','0','−','/',',','B','N'];
+const LAB={'−':['Мінус','−'],'/':['Риска дробу','/'],',':['Десяткова кома',','],B:['Стерти символ','<svg viewBox="0 0 24 24"><path d="M9 5h12v14H9l-6-7zM12 9l6 6m0-6-6 6"/></svg>'],N:['Наступна клітинка','<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>']};
+$('pad').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}"${k==='N'?' class="wide"':''}${LAB[k]?` aria-label="${LAB[k][0]}"`:''}>${LAB[k]?LAB[k][1]:k}</button>`).join('');
+for(const ev of['pointerdown','mousedown'])$('pad').addEventListener(ev,e=>{if(e.target.closest('button'))e.preventDefault()});
+$('pad').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;const all=slots();if(k==='N')return focus((act+1)%all.length);
+  const f=all[act];let a=f.selectionStart,b=f.selectionEnd,v=f.value;
+  if(document.activeElement!==f)a=b=v.length;
+  if(k==='B'){if(a===b)a=Math.max(0,a-1);v=v.slice(0,a)+v.slice(b)}
+  else if(v.length-(b-a)<7){v=v.slice(0,a)+k+v.slice(b);a++}
+  f.value=v;f.focus({preventScroll:true});f.setSelectionRange(a,a);typed(f)});
+const clean=s=>s.replace(/[-–—]/g,'−').replace(/\./g,',').replace(/:/g,'/').replace(/[^\d−,/]/g,'');
+function typed(f){const v=clean(f.value);if(v!==f.value){const p=clean(f.value.slice(0,f.selectionStart)).length;f.value=v;f.setSelectionRange(p,p)}
+  f.style.setProperty('--n',Math.max(1,v.length));const q=now();q.v[q.f][slots().indexOf(f)]=v;preview()}
+$('eq').addEventListener('input',e=>typed(e.target));
+$('eq').addEventListener('click',e=>{if(touch.matches&&e.target.matches('input'))e.target.setSelectionRange(9,9)});
+$('eq').addEventListener('focusin',e=>{act=slots().indexOf(e.target);edit()});
+$('eq').addEventListener('keydown',e=>{const f=e.target,a=slots(),i=a.indexOf(f);
+  if(e.key==='Enter'){e.preventDefault();const n=a.findIndex(x=>!x.value);n<0?go():focus(n)}
+  else if(e.key==='ArrowRight'&&f.selectionEnd===f.value.length&&i<a.length-1){e.preventDefault();focus(i+1)}
+  else if(e.key==='ArrowLeft'&&!f.selectionStart&&i){e.preventDefault();focus(i-1)}});
+$('forms').addEventListener('click',e=>{const b=e.target.closest('button');if(b){now().f=+b.dataset.f;warn='';fb=false;render();focus(0)}});
+function go(){const c=cur(),q=now();
+  if(q.st){warn='';if(c.i<4)c.i++;else c.end=true;render();if(c.end){scrollTo(0,0);$('dh').focus({preventScroll:true})}else{if(phone.matches)scrollTo(0,0);focus(0)}return}
+  if(fb){edit();const b=q.v[q.f].findIndex(x=>val(x)===null);return focus(Math.max(0,b))}
+  warn='';const v=q.v[q.f],bad=v.findIndex(x=>val(x)===null);
+  if(bad>=0){warn=v[bad]?'Не вдалося прочитати число. Можна писати цілі числа, дроби 1/2 або 0,5 та мінус на початку.':'Заповни всі клітинки. Якщо доданка немає, впиши 0; якщо множник не видно, це 1.';fb=true;render();if(!fb)focus(bad);return}
+  const r=built(q),P=parse(r);
+  if(q.tries.slice(-1)[0]!==r)q.tries.push(r);
+  if(same(P,poly(q.t)))q.st='ok';else{q.st='bad';q.tags.push(why(q.t,P)[0])}
+  render();if(q.st)$('go').focus({preventScroll:true});if(!phone.matches)$('msg').scrollIntoView({block:'nearest'})}
+const poly=t=>parse(canon(t));
+$('go').addEventListener('click',go);
+$('help').addEventListener('click',()=>{const q=now();warn='';if(q.hint)q.st='shown';else{q.hint=true;fb=true}render();if(!phone.matches)$('msg').scrollIntoView({block:'nearest'})});
+const fresh=()=>{S.s[S.tab]=make(S.tab);warn='';fb=false;act=0;render();scrollTo(0,0)};
+const renew=()=>{for(const k in S.s)if(!S.s[k].end)S.s[k]=make(k);warn='';fb=false;act=0;render()};
+$('again').addEventListener('click',fresh);$('new').addEventListener('click',fresh);
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.tab;warn='';fb=false;act=0;render()}});
+const ro=new ResizeObserver(()=>{plot();minis()});ro.observe(document.body);
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();return}
+  if(away&&Date.now()-away>6e5&&!cur().end)renew();else if(!cur().end)plot()});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{if(valid(d))S=d;render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+/*T*/
+}
+</script>
+</body></html>
