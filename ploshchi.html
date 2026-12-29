@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Площі на клітинках</title>
+<meta name="claude:search" content="Тренажер з геометрії: учень знаходить площу трикутника, трапеції, паралелограма та складених фігур з півколом або чвертю круга, намальованих на аркуші в клітинку. Серії по 5 випадкових прикладів, підказка, правильна відповідь із ходом розв’язання, підсумок серії. Синьо-жовтий дизайн, вбудована цифрова клавіатура. Area of polygons on grid paper practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400;1,500&display=swap">
+<style>
+:root{color-scheme:light;--paper:#fff;--ink:#191b4a;--soft:#4d5080;--grid:#c9d8f7;--pen:#2338d8;--fill:#dfe5ff;--hi:#f0a400;--cut:#ffd5d5;--red:#c4161f;--ok:#0b6e3b;--side:#ffd23f;--key:#fff;--slot:#f2f5ff;--step:#ffe58f;--bar:#2338d8;--go:#2338d8;--goInk:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--paper:#15173a;--ink:#f1f0ff;--soft:#b9bce8;--grid:#2f3470;--pen:#93a5ff;--fill:#2a3380;--hi:#ffc44a;--cut:#5b2742;--red:#ff8585;--ok:#6bdca0;--side:#262a66;--key:#363b85;--slot:#23275a;--step:#1b1e4d;--bar:#0d0f2b;--go:#ffd23f;--goInk:#191b4a}}
+:root[data-theme=dark]{color-scheme:dark;--paper:#15173a;--ink:#f1f0ff;--soft:#b9bce8;--grid:#2f3470;--pen:#93a5ff;--fill:#2a3380;--hi:#ffc44a;--cut:#5b2742;--red:#ff8585;--ok:#6bdca0;--side:#262a66;--key:#363b85;--slot:#23275a;--step:#1b1e4d;--bar:#0d0f2b;--go:#ffd23f;--goInk:#191b4a}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:var(--paper);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;border:0;border-radius:8px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.m{font-family:"STIX Two Text",Georgia,serif;white-space:nowrap}
+.m sup{font-size:.68em;line-height:0}.m sub{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.78em;line-height:1.1;margin:0 .12em}
+.fr span:first-child{border-bottom:1.5px solid;padding:0 .2em .06em}.fr span:last-child{padding:.06em .2em 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#nojs{padding:32px 20px;max-width:520px;margin:0 auto}
+#nojs h2{font-size:26px;margin-bottom:12px}#nojs p+p{margin-top:12px}
+#nojs~header nav,#nojs~main{display:none!important}
+</style>
+<div id="nojs"><h2>Відкрий тренажер за посиланням</h2>
+<p>Це лише перегляд файлу: телефон показує в ньому сторінку, але не запускає завдання.</p>
+<p>Попроси того, хто надіслав файл, дати посилання на тренажер, і відкрий його в браузері.</p></div>
+<script>document.getElementById('nojs').remove()</script>
+
+<style>
+header{background:var(--bar);color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;padding:12px max(16px,3vw)}
+h1{font-size:22px;font-weight:700;line-height:1.1}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+nav button{display:flex;align-items:center;gap:8px;padding:0 14px;background:none;color:#fff;font-weight:500}
+@media(hover:hover){nav button:hover{background:#ffffff22}}
+nav button[aria-pressed=true]{background:#ffd23f;color:#191b4a}
+nav :focus-visible{outline-color:#fff}
+nav svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round}
+</style>
+<header>
+<h1>Площі на клітинках</h1>
+<nav aria-label="Розділи">
+<button id="t-tri" data-tab="tri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20 10 4l11 16Z"/></svg><span>Трикутник</span></button>
+<button id="t-trap" data-tab="trap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h20L17 6H8Z"/></svg><span>Трапеція</span></button>
+<button id="t-par" data-tab="par"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 19h14l6-13H8Z"/></svg><span>Паралело&shy;грам</span></button>
+<button id="t-comp" data-tab="comp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8h11v12H2ZM13 8a6 6 0 0 1 0 12"/></svg><span>Складені</span></button>
+</nav>
+</header>
+
+<style>
+#work{flex:1;display:grid;grid-template-columns:minmax(0,1fr)}
+#sheet{display:grid;place-items:start center;padding:12px}
+#plot{display:block;width:100%;max-width:min(780px,calc((100vh - 110px)*1.29));max-width:min(780px,calc((100dvh - 110px)*1.29));aspect-ratio:13.4/10.4;position:sticky;top:12px}
+#side{background:var(--side);padding:18px 16px 28px;display:flex;flex-direction:column;gap:14px}
+#side>*{width:100%;max-width:560px;margin-inline:auto}
+@media(min-width:680px){#work{grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr)}#side{padding:26px clamp(16px,3vw,48px);justify-content:center}}
+.steps{display:flex;gap:6px;list-style:none;padding:0;margin:0}
+.steps li{flex:1;height:34px;border-radius:6px;display:grid;place-items:center;font-weight:500;background:var(--step);color:var(--ink)}
+.steps .now{background:var(--ink);color:var(--paper)}
+.steps .ok{background:var(--key);color:var(--ok)}
+.steps .shown,.steps .bad{background:var(--key);color:var(--red)}
+h2{font-size:21px;line-height:1.2}
+#sub{margin-top:4px}
+#eq{display:flex;flex-wrap:wrap;align-items:center;gap:10px 8px;background:var(--paper);border-radius:8px;padding:14px 12px;font:500 clamp(22px,3.2vw,27px)/1.2 "STIX Two Text",Georgia,serif}
+#eq input{width:calc(var(--n,1)*.56em + 1.6em);height:52px;padding:0 4px;text-align:center;-webkit-appearance:none;appearance:none;color:var(--ink);border:2px solid var(--soft);border-radius:7px;background:var(--slot);font:inherit}
+#eq input:focus{outline:0;border-color:var(--pen);box-shadow:0 0 0 2px var(--pen)}
+#eq input::placeholder{color:var(--soft);opacity:.7;font-weight:400}
+#pad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#pad button{background:var(--key);font:500 21px "STIX Two Text",Georgia,serif;padding:0}
+#pad button:active{background:var(--ink);color:var(--paper)}
+#pad svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;display:block;margin:auto}
+#pad .wide{grid-column:span 2}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.row button{flex:1 1 150px;padding:0 16px;font-weight:500;min-height:50px}
+#work .row button{flex:1 1 110px}#work #go{flex-basis:100%}
+.go{background:var(--go);color:var(--goInk)}
+.alt{background:none;box-shadow:inset 0 0 0 2px var(--ink)}
+#new{display:flex;align-items:center;justify-content:center;gap:8px}#new svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#msg{background:var(--paper);border-radius:8px;padding:14px 16px}
+#msg b{display:block;font-weight:700;margin-bottom:2px}
+#msg .bad{color:var(--red)}#msg .good{color:var(--ok)}
+#msg p+p,#msg ol+p{margin-top:8px}#msg p+.ans{margin-top:0}
+#msg ol{margin:2px 0 0;padding-left:22px}#msg li+li{margin-top:5px}
+#msg .ans{font-size:23px}
+#msg .m{white-space:normal}
+@media(max-height:500px){#side{justify-content:flex-start;gap:8px;padding-block:12px}#ask{display:none}#pad{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:679px){
+header{padding:4px 6px}h1,#ask{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav{width:100%;gap:2px;flex-wrap:nowrap}nav button{flex:1;flex-direction:column;justify-content:center;gap:1px;padding:4px 2px;font-size:13px;line-height:1.1;text-align:center}nav svg{width:20px;height:20px}
+#work{position:relative;grid-template-rows:auto 1fr}
+#sheet{position:sticky;top:0;z-index:1;background:var(--paper);padding:4px 44px 4px 4px}
+#plot{position:static;max-width:max(240px,calc((100vh - 350px)*1.29));max-width:max(240px,calc((100dvh - 350px)*1.29))}
+#work.seen #plot{max-width:max(200px,calc((100vh - 440px)*1.29));max-width:max(200px,calc((100dvh - 440px)*1.29))}
+#steps{position:absolute;z-index:2;top:8px;right:6px;width:32px;flex-direction:column;margin:0}
+#steps li{flex:none;height:30px}#steps .ok,#steps .shown,#steps .bad{background:var(--slot)}
+#side{padding:8px 10px max(10px,env(safe-area-inset-bottom));gap:8px}
+#sub{margin:0;font-size:14px}
+#eq{padding:6px 8px;gap:6px;font-size:22px}#eq input{height:46px}
+#pad{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#pad .wide{grid-column:auto}
+#side .row{position:sticky;bottom:0;z-index:1;flex-wrap:nowrap;gap:6px;background:var(--side);padding:4px 0 max(6px,env(safe-area-inset-bottom));margin-bottom:-10px}
+#work .row button{flex:1 1 0;padding:0 4px;min-height:46px;font-size:15px}#work #go{flex:1.25 1 0}#new{gap:5px}#new svg{width:17px;height:17px}
+#msg{order:1;padding:10px 12px;font-size:15px}
+.row{order:2}.fb #msg,.st #msg{order:0}.fb #pad{display:none}
+}
+@media(max-width:340px){#pad{gap:3px}#eq{font-size:19px}}
+</style>
+<main id="work">
+<div id="sheet"><svg id="plot" role="img"></svg></div>
+<section id="side">
+<ol class="steps" id="steps" aria-label="Приклади серії"></ol>
+<div><h2 id="ask"></h2><p id="sub"></p></div>
+<div id="box"><div id="eq"></div></div>
+<div id="pad" role="group" aria-label="Цифрова клавіатура"></div>
+<div id="msg" role="status" hidden></div>
+<div class="row"><button class="go" id="go">Перевірити</button><button class="alt" id="help">Підказка</button><button class="alt" id="new" aria-label="Оновити: нові 5 прикладів"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v5h-5"/></svg>Оновити</button></div>
+</section>
+</main>
+
+<style>
+#done{flex:1;display:flex;flex-direction:column}
+.top{background:var(--side);padding:clamp(24px,4vw,48px) max(16px,4vw)}
+.top>div,.list{max-width:1180px;margin-inline:auto}
+.top>div{display:grid;gap:18px 48px;align-items:center}
+.score{font-weight:700;font-size:clamp(64px,12vw,120px);line-height:.95;white-space:nowrap}
+.score small{font-size:.4em;font-weight:500}
+.top h2{font-size:26px;outline:0}
+.top p{margin-top:6px;max-width:60ch}
+.top .row{margin-top:18px}.top .row button{flex:0 1 auto}
+@media(min-width:680px){.top>div{grid-template-columns:auto minmax(0,1fr)}}
+.band{padding:24px max(16px,4vw) 48px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:24px 20px;list-style:none;padding:0}
+.list svg{display:block;width:100%;max-width:320px;aspect-ratio:13.4/10.4}
+.list .a{font-size:20px;display:block;margin-top:6px}
+.list .a .m{white-space:normal}
+.list p{font-size:15px}.list .ok{color:var(--ok);font-weight:500}.list .shown,.list .bad{color:var(--red);font-weight:500}
+</style>
+<main id="done" hidden>
+<div class="top"><div><div class="score" id="score"></div><div><h2 id="dh" tabindex="-1"></h2><p id="dp"></p><p id="dt"></p>
+<div class="row"><button class="go" id="again">Нові 5 прикладів</button></div></div></div></div>
+<div class="band"><ol class="list" id="list"></ol></div>
+</main>
+
+<script>
+{
+/* ---------- запис ---------- */
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[ri(0,a.length-1)],coin=()=>Math.random()<.5;
+const W=12,H=9,eq=(a,b)=>Math.abs(a-b)<1e-6;
+const n=v=>Number.isInteger(v)?String(v):String(+v.toFixed(2)).replace('.',',');
+const frac=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const m=s=>`<span class="m">${s.replace(/([a-zA-Z])(\d?)/g,(_,l,d)=>`<i>${l}</i>${d?`<sub>${d}</sub>`:''}`).replace(/½/g,frac(1,2)).replace(/¼/g,frac(1,4)).replace(/\[([^|\]]+)\|([^\]]+)\]/g,(_,a,b)=>frac(a,b)).replace(/²/g,'<sup>2</sup>')}</span>`;
+const fq=B=>Number.isInteger(B)?(B===1?'':String(B)):Number.isInteger(2*B)?`[${2*B}|2]`:`[${4*B}|4]`;
+const seg=(t,a,b,lab,at)=>({t,p:[a,b],lab,at});
+const cm=' см',cm2=' см²';
+
+/* ---------- трикутники ---------- */
+const right=()=>{const a=ri(2,8),b=ri(2,7),S=a*b/2;return{kind:'tri',pts:[[0,0],[a,0],[0,b]],S,
+  marks:[seg('base',[0,0],[a,0],'a = '+a),seg('base',[0,0],[0,b],'b = '+b)],
+  hint:`Кут <i>A</i> прямий, і обидва катети лежать на лініях сітки. Площа: ${m('S = ½ab')}.`,
+  steps:[`Кут <i>A</i> прямий, катети лежать на лініях сітки: ${m('a = '+a)}${cm}, ${m('b = '+b)}${cm}.`,`${m(`S = ½ab = ½ · ${a} · ${b} = ${n(S)}`)}${cm2}.`]}};
+const btri=(a,c,h,sym)=>{const S=a*h/2,out=c<0||c>a,mk=[seg('base',[0,0],[a,0],'a = '+a),seg('h',[c,h],[c,0],'h = '+h)];if(out)mk.unshift(seg('ext',[c<0?0:a,0],[c,0]));
+  return{kind:'tri',sym,pts:[[0,0],[a,0],[c,h]],S,marks:mk,
+  hint:`Візьми за основу сторону <i>AB</i>: вона лежить на лінії сітки. Висота — перпендикуляр із вершини <i>C</i> до прямої <i>AB</i>${out?', тут він падає на її продовження':''}. ${m('S = ½ah')}.`,
+  steps:[`Сторона <i>AB</i> лежить на лінії сітки: ${m('a = '+a)}${cm}.`,`Висота — перпендикуляр із вершини <i>C</i> до прямої <i>AB</i>${out?'; він падає на продовження сторони':''}: ${m('h = '+h)}${cm}.`,`${m(`S = ½ah = ½ · ${a} · ${h} = ${n(S)}`)}${cm2}.`]}};
+const boxtri=()=>{let w,h,b,c;do{w=ri(3,8);h=ri(3,7);b=ri(1,h-1);c=ri(1,w-1)}while(w*h-b*c<3);
+  const t1=w*b/2,t2=(w-c)*(h-b)/2,t3=c*h/2,S=w*h-t1-t2-t3;
+  return{kind:'box',box:w*h,pts:[[0,0],[w,b],[c,h]],S,
+  marks:[{t:'cut',p:[[0,0],[w,0],[w,b]]},{t:'cut',p:[[w,b],[w,h],[c,h]]},{t:'cut',p:[[c,h],[0,h],[0,0]]},{t:'box',p:[[0,0],[w,h]]}],
+  hint:'Жодна сторона не лежить на лінії сітки. Опиши навколо трикутника прямокутник по лініях сітки й відніми площі трьох зайвих прямокутних трикутників.',
+  steps:[`Жодна сторона не лежить на лінії сітки, тому опишемо навколо трикутника прямокутник ${w} × ${h}. Його площа ${w*h}${cm2}.`,
+   `Зайві частини — три прямокутні трикутники: ${m(`½ · ${w} · ${b} = ${n(t1)}`)}, ${m(`½ · ${w-c} · ${h-b} = ${n(t2)}`)}, ${m(`½ · ${c} · ${h} = ${n(t3)}`)}.`,
+   `${m(`S = ${w*h} − ${n(t1)} − ${n(t2)} − ${n(t3)} = ${n(S)}`)}${cm2}.`]}};
+
+/* ---------- трапеції ---------- */
+const trap=(a,b,c,h,sym)=>{const S=(a+b)*h/2,x=c>=0&&c<=a?c:c+b>=0&&c+b<=a?c+b:0>=c&&0<=c+b?0:a;
+  return{kind:'trap',sym,pts:[[0,0],[a,0],[c+b,h],[c,h]],S,
+  marks:[seg('base',[0,0],[a,0],'a = '+a),seg('base',[c,h],[c+b,h],'b = '+b),seg('h',[x,h],[x,0],'h = '+h)],
+  hint:`Основи — паралельні сторони <i>AB</i> і <i>CD</i>. Висота — відстань між ними. ${m('S = [a + b|2] · h')}.`,
+  steps:[`Основи <i>AB</i> і <i>CD</i> паралельні й лежать на лініях сітки: ${m('a = '+a)}${cm}, ${m('b = '+b)}${cm}.`,`Висота — відстань між основами: ${m('h = '+h)}${cm}.`,`${m(`S = [a + b|2] · h = [${a} + ${b}|2] · ${h} = ${n(S)}`)}${cm2}.`]}};
+
+/* ---------- паралелограми ---------- */
+const par=(a,s,h,sym)=>{const S=a*h,mk=[seg('base',[0,0],[a,0],'a = '+a),seg('h',[s,h],[s,0],'h = '+h)];if(s>a)mk.unshift(seg('ext',[a,0],[s,0]));
+  return{kind:'par',sym,pts:[[0,0],[a,0],[a+s,h],[s,h]],S,marks:mk,
+  hint:`Сторона <i>AB</i> лежить на лінії сітки. Висота — відстань між прямими <i>AB</i> і <i>CD</i>${s>a?'; її зручно провести з вершини <i>D</i> до продовження сторони':''}. ${m('S = ah')}.`,
+  steps:[`Сторона <i>AB</i> лежить на лінії сітки: ${m('a = '+a)}${cm}.`,`Висота — відстань між прямими <i>AB</i> і <i>CD</i>: ${m('h = '+h)}${cm}.`,`${m(`S = ah = ${a} · ${h} = ${S}`)}${cm2}.`]}};
+const rhomb=()=>{const p=ri(2,5),k=ri(2,4),S=2*p*k;return{kind:'rhomb',pts:[[0,k],[p,0],[2*p,k],[p,2*k]],S,
+  marks:[seg('base',[0,k],[2*p,k],'d1 = '+2*p,.25),seg('base',[p,0],[p,2*k],'d2 = '+2*k,.25)],
+  hint:`Це ромб, а ромб — теж паралелограм. Його діагоналі лежать на лініях сітки й перпендикулярні: ${m('S = ½d1d2')}.`,
+  steps:[`Це ромб: усі сторони рівні. Його діагоналі лежать на лініях сітки: ${m('d1 = '+2*p)}${cm}, ${m('d2 = '+2*k)}${cm}.`,`Площа ромба — половина добутку діагоналей: ${m(`S = ½d1d2 = ½ · ${2*p} · ${2*k} = ${S}`)}${cm2}.`]}};
+const gpar=()=>{let r,p,q,s;do{r=ri(1,4);p=ri(1,5);q=ri(1,4);s=ri(1,4)}while(r+p>9||q+s>8||r+p<4||q+s<4);const w=r+p,h=q+s,S=r*q+p*s;
+  return{kind:'box',box:w*h,pts:[[r,0],[w,q],[p,h],[0,s]],S,
+  marks:[{t:'cut',p:[[r,0],[w,0],[w,q]]},{t:'cut',p:[[w,q],[w,h],[p,h]]},{t:'cut',p:[[p,h],[0,h],[0,s]]},{t:'cut',p:[[0,s],[0,0],[r,0]]},{t:'box',p:[[0,0],[w,h]]}],
+  hint:'Жодна сторона не лежить на лінії сітки. Опиши навколо паралелограма прямокутник і відніми чотири прямокутні трикутники по кутах.',
+  steps:[`Жодна сторона не лежить на лінії сітки, тому опишемо навколо паралелограма прямокутник ${w} × ${h}. Його площа ${w*h}${cm2}.`,
+   `По кутах — чотири прямокутні трикутники, попарно рівні: ${m(`2 · ½ · ${p} · ${q} = ${p*q}`)} і ${m(`2 · ½ · ${r} · ${s} = ${r*s}`)}.`,
+   `${m(`S = ${w*h} − ${p*q} − ${r*s} = ${S}`)}${cm2}.`]}};
+
+/* ---------- складені фігури ---------- */
+const house=()=>{const w=ri(3,7),hh=ri(2,4),t=ri(1,3),c=ri(0,w),tr=w*t/2,S=w*hh+tr;
+  return{kind:'house',tri:tr,pts:[[0,0],[w,0],[w,hh],[c,hh+t],[0,hh]],S,
+  marks:[seg('ext',[0,hh],[w,hh]),seg('base',[0,0],[w,0],''+w),seg('base',[0,0],[0,hh],''+hh),seg('h',[c,hh+t],[c,hh],'h = '+t)],
+  hint:'Розріж фігуру на прямокутник і трикутник та додай їхні площі.',
+  steps:[`Розріжемо фігуру на прямокутник ${w} × ${hh} і трикутник з основою ${w}${cm} та висотою ${m('h = '+t)}${cm}.`,`Площа прямокутника: ${m(`${w} · ${hh} = ${w*hh}`)}${cm2}.`,`Площа трикутника: ${m(`½ · ${w} · ${t} = ${n(tr)}`)}${cm2}.`,`${m(`S = ${w*hh} + ${n(tr)} = ${n(S)}`)}${cm2}.`]}};
+const pi=(o,sign,part)=>({...o,form:'pi',sign,part,kind:'pi'});
+const semi=()=>{const r=ri(1,3),w=2*r,hh=ri(2,5),A=w*hh,B=r*r/2;return pi({pts:[[0,0],[w,0],[w,hh],[0,hh]],bb:[[r,hh+r]],A,B,
+  path:[['M',0,0],['L',w,0],['L',w,hh],['A',r,1,0,hh],['Z']],
+  marks:[seg('ext',[0,hh],[w,hh]),seg('base',[0,0],[w,0],''+w),seg('base',[0,0],[0,hh],''+hh),seg('r',[r,hh],[r,hh+r],'r = '+r)],
+  hint:`Розріж фігуру на прямокутник і півколо. Площа півкола — ${m('½πr²')}, де <i>r</i> — половина сторони прямокутника.`,
+  steps:[`Розріжемо фігуру на прямокутник ${w} × ${hh} і півколо. Діаметр півкола дорівнює ${w}${cm}, тому ${m('r = '+r)}${cm}.`,`Площа прямокутника: ${m(`${w} · ${hh} = ${A}`)}${cm2}.`,`Площа півкола: ${m(`½πr² = ½ · π · ${r}² = ${fq(B)}π`)}${cm2}.`,`${m(`S = ${A} + ${fq(B)}π`)}${cm2}.`]},'+','semi')};
+const quarter=()=>{const a=ri(2,4),A=a*a,B=a*a/4;return pi({pts:[[0,0],[2*a,0],[a,a],[0,a]],A,B,
+  path:[['M',0,0],['L',2*a,0],['A',a,1,a,a],['L',0,a],['Z']],
+  marks:[seg('ext',[a,0],[a,a]),seg('base',[0,0],[0,a],''+a),seg('r',[a,0],[2*a,0],'r = '+a)],
+  hint:`Фігура складається з квадрата й чверті круга. Центр круга — вершина квадрата. Площа чверті круга — ${m('¼πr²')}.`,
+  steps:[`Фігура складається з квадрата зі стороною ${a}${cm} і чверті круга з центром у вершині квадрата. Радіус дорівнює стороні: ${m('r = '+a)}${cm}.`,`Площа квадрата: ${m(`${a}² = ${A}`)}${cm2}.`,`Площа чверті круга: ${m(`¼πr² = ¼ · π · ${a}² = ${fq(B)}π`)}${cm2}.`,`${m(`S = ${A} + ${fq(B)}π`)}${cm2}.`]},'+','quarter')};
+const notch=()=>{const w=ri(4,8),hh=ri(3,6),rm=Math.min(w>>1,hh-1),r=ri(Math.min(2,rm),rm),cx=ri(r,w-r),A=w*hh,B=r*r/2;return pi({pts:[[0,0],[w,0],[w,hh],[0,hh]],A,B,
+  path:[['M',0,0],['L',w,0],['L',w,hh],['L',cx+r,hh],['A',r,0,cx-r,hh],['L',0,hh],['Z']],
+  marks:[seg('ext',[cx-r,hh],[cx+r,hh]),seg('base',[0,0],[w,0],''+w),seg('base',[0,0],[0,hh],''+hh),seg('r',[cx,hh],[cx,hh-r],'r = '+r)],
+  hint:`З прямокутника вирізали півколо. Від площі прямокутника відніми площу півкола ${m('½πr²')}.`,
+  steps:[`З прямокутника ${w} × ${hh} вирізали півколо радіусом ${m('r = '+r)}${cm}.`,`Площа прямокутника: ${m(`${w} · ${hh} = ${A}`)}${cm2}.`,`Площа півкола: ${m(`½πr² = ½ · π · ${r}² = ${fq(B)}π`)}${cm2}.`,`${m(`S = ${A} − ${fq(B)}π`)}${cm2}.`]},'−','semi')};
+const stadium=()=>{const w=ri(2,6),r=ri(1,2),A=2*r*w,B=r*r;return pi({pts:[[0,0],[w,0],[w,2*r],[0,2*r]],bb:[[-r,r],[w+r,r]],A,B,
+  path:[['M',0,0],['L',w,0],['A',r,1,w,2*r],['L',0,2*r],['A',r,1,0,0],['Z']],
+  marks:[seg('ext',[0,0],[0,2*r]),seg('ext',[w,0],[w,2*r]),seg('base',[0,0],[w,0],''+w),seg('r',[w,r],[w+r,r],'r = '+r)],
+  hint:`Фігура — прямокутник і два півкола. Разом півкола утворюють цілий круг: ${m('πr²')}.`,
+  steps:[`Фігура складається з прямокутника ${w} × ${2*r} і двох півкіл радіусом ${m('r = '+r)}${cm}. Разом півкола утворюють цілий круг.`,`Площа прямокутника: ${m(`${w} · ${2*r} = ${A}`)}${cm2}.`,`Площа круга: ${m(`πr² = π · ${r}² = ${fq(B)}π`)}${cm2}.`,`${m(`S = ${A} + ${fq(B)}π`)}${cm2}.`]},'+','circle')};
+const corner=()=>{const a=ri(3,5),r=ri(2,a-1),A=a*a,B=r*r/4;return pi({pts:[[0,0],[a,0],[a,a],[0,a]],A,B,
+  path:[['M',0,0],['L',a,0],['L',a,a],['L',r,a],['A',r,0,0,a-r],['Z']],
+  marks:[seg('base',[0,0],[a,0],''+a),seg('r',[0,a],[r,a],'r = '+r)],
+  hint:`З квадрата вирізали чверть круга з центром у вершині. Від площі квадрата відніми ${m('¼πr²')}.`,
+  steps:[`З квадрата зі стороною ${a}${cm} вирізали чверть круга радіусом ${m('r = '+r)}${cm}.`,`Площа квадрата: ${m(`${a}² = ${A}`)}${cm2}.`,`Площа чверті круга: ${m(`¼πr² = ¼ · π · ${r}² = ${fq(B)}π`)}${cm2}.`,`${m(`S = ${A} − ${fq(B)}π`)}${cm2}.`]},'−','quarter')};
+
+const MAKE={
+ tri:[right,()=>{const a=ri(3,9);return btri(a,ri(1,a-1),ri(2,7))},()=>{const a=ri(2,6);return btri(a,coin()?-ri(1,3):a+ri(1,3),ri(2,6))},
+  ()=>{const a=pick([3,5,7]);return btri(a,ri(-1,a+1),pick([3,5]),'swap')},boxtri],
+ trap:[()=>{const a=ri(4,9);return trap(a,ri(2,a-1),0,ri(2,6))},()=>{const a=ri(5,10),b=ri(2,a-3);return trap(a,b,ri(1,a-b-1),ri(2,6))},
+  ()=>{const a=ri(3,7),b=ri(2,a-1);return trap(a,b,coin()?-ri(1,2):a-b+ri(1,2),ri(2,6))},()=>{const a=ri(5,9),b=ri(2,a-3);return trap(a,b,ri(1,a-b-1),ri(2,5),'swap')},
+  ()=>{const a=ri(4,9),bs=[];for(let b=2;b<a;b++)if((a+b)%2)bs.push(b);const b=pick(bs);return trap(a,b,ri(-1,a-b+1),pick([3,5]))}],
+ par:[()=>par(ri(3,7),ri(1,3),ri(2,6)),()=>{const a=ri(2,4);return par(a,a+ri(1,3),ri(2,5))},()=>par(ri(3,6),ri(1,3),ri(2,5),'swap'),rhomb,gpar],
+ comp:[house,semi,quarter,notch,()=>(coin()?stadium:corner)()]};
+
+/* ---------- розміщення на сітці ---------- */
+const SYM=[[1,0,0,1],[-1,0,0,1],[1,0,0,-1],[-1,0,0,-1],[0,1,1,0],[0,-1,1,0],[0,1,-1,0],[0,-1,-1,0]];
+function place(g){const M=pick(g.sym==='swap'?SYM.slice(4):SYM),det=M[0]*M[3]-M[1]*M[2],f=([x,y])=>[M[0]*x+M[1]*y,M[2]*x+M[3]*y];
+  const all=[...g.pts,...(g.bb||[])].map(f),xs=all.map(p=>p[0]),ys=all.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+  if(x1-x0>W||y1-y0>H)return null;
+  const dx=ri(-x0,W-x1),dy=ri(-y0,H-y1),T=p=>{const q=f(p);return[q[0]+dx,q[1]+dy]};
+  const path=(g.path||[['M',...g.pts[0]],...g.pts.slice(1).map(p=>['L',...p]),['Z']]).map(c=>c[0]==='Z'?c:c[0]==='A'?['A',c[1],det<0?1-c[2]:c[2],...T([c[3],c[4]])]:[c[0],...T([c[1],c[2]])]);
+  const{bb,sym,...t}=g;return{...t,form:g.form||'one',pts:g.pts.map(T),path,marks:g.marks.map(k=>({...k,p:k.p.map(T)}))}}
+function build(k,i){for(;;){const g=MAKE[k][i](),t=place(g);if(t){t.k=k;t.key=i+JSON.stringify([g.pts,g.path||0,g.A||g.S]);return t}}}
+
+/* ---------- розбір помилок ---------- */
+function why(t,x){
+  if(t.form==='pi'){const[a,b]=x,okA=eq(a,t.A),okB=eq(b,t.B);
+    if(okA&&!okB){
+      if(t.part==='semi'&&eq(b,2*t.B))return['Площа частини круга','Півколо — це половина круга, тому його площа ½πr², а не πr².'];
+      if(t.part==='quarter'&&eq(b,4*t.B))return['Площа частини круга','Чверть круга — четверта частина круга: її площа ¼πr².'];
+      if(t.part==='circle'&&eq(b,t.B/2))return['Площа частини круга','Два півкола разом утворюють цілий круг, тому їхня площа πr².'];
+      if(eq(b,4*t.B))return['Радіус','Схоже, замість радіуса взято діаметр. Радіус — половина діаметра.'];
+      return['Площа частини круга','Число без π правильне. Перевір частину з π: спершу визнач радіус.']}
+    if(!okA&&okB)return['Площа многокутника','Частину з π знайдено правильно. Перевір площу прямокутника або квадрата.'];
+    return['Площа частини круга','Розріж фігуру на прямокутник (квадрат) і частину круга й знайди площу кожної частини окремо.']}
+  const S=t.S;
+  if(t.kind==='tri'&&eq(x,2*S))return['Ділення на 2','Добуток основи на висоту треба ще поділити на 2: площа трикутника — половина цього добутку.'];
+  if(t.kind==='trap'&&eq(x,2*S))return['Ділення на 2','Суму основ треба поділити на 2: площа трапеції — півсума основ, помножена на висоту.'];
+  if(t.kind==='par'&&eq(x,S/2))return['Ділення на 2','Площа паралелограма — добуток сторони на висоту, ділити на 2 не потрібно.'];
+  if(t.kind==='rhomb'&&eq(x,2*S))return['Ділення на 2','Площа ромба — половина добутку діагоналей. Добуток треба поділити на 2.'];
+  if(t.kind==='rhomb')return['Діагоналі ромба','Порахуй довжини обох діагоналей ромба: вони лежать на лініях сітки.'];
+  if(t.kind==='house'&&eq(x,S+t.tri))return['Ділення на 2','Площу трикутника на верхівці треба поділити на 2.'];
+  if(t.kind==='house')return['Розрізання фігури','Розріж фігуру на прямокутник і трикутник та перевір площу кожного.'];
+  if(t.kind==='box')return eq(x,t.box)?['Описаний прямокутник','Це площа всього описаного прямокутника. Відніми площі зайвих трикутників по кутах.']:['Описаний прямокутник','Перевір площі зайвих прямокутних трикутників по кутах описаного прямокутника.'];
+  return['Основа і висота','Перевір, скільки клітинок мають основа й висота. Висота перпендикулярна до основи.']}
+
+/* ---------- рисунок ---------- */
+const lab=s=>s.replace(/([a-zA-Z])(\d?)/g,(_,l,d)=>`<tspan font-style="italic">${l}</tspan>${d?`<tspan font-size="12" dy="4">${d}</tspan><tspan dy="-4">\u200a</tspan>`:''}`);
+function draw(svg,t,o={}){
+  const Sw=svg.clientWidth||320,pd=.7,u=Sw/(W+2*pd),Sh=u*(H+2*pd),X=x=>(x+pd)*u,Y=y=>(H-y+pd)*u,mini=o.mini,md=mini?0:o.marks||0;
+  const halo='paint-order="stroke" stroke="var(--paper)" stroke-width="4" stroke-linejoin="round"';
+  let h='<path d="';for(let i=0;i<=W;i++)h+=`M${X(i)} ${Y(0)}V${Y(H)}`;for(let j=0;j<=H;j++)h+=`M${X(0)} ${Y(j)}H${X(W)}`;
+  h+=`" stroke="var(--grid)" fill="none"/>`;
+  const d=t.path.map(c=>c[0]==='Z'?'Z':c[0]==='A'?`A${c[1]*u} ${c[1]*u} 0 0 ${c[2]?0:1} ${X(c[3])} ${Y(c[4])}`:`${c[0]}${X(c[1])} ${Y(c[2])}`).join('');
+  const cx=t.pts.reduce((s,p)=>s+X(p[0]),0)/t.pts.length,cy=t.pts.reduce((s,p)=>s+Y(p[1]),0)/t.pts.length;
+  let top='',txt='';
+  if(md)for(const k of t.marks){const p=k.p.map(([x,y])=>[X(x),Y(y)]);
+    if(k.t==='cut')h+=`<path d="M${p.map(q=>q.join(' ')).join('L')}Z" fill="var(--cut)"/>`;
+    else if(k.t==='box')top+=`<rect x="${Math.min(p[0][0],p[1][0])}" y="${Math.min(p[0][1],p[1][1])}" width="${Math.abs(p[1][0]-p[0][0])}" height="${Math.abs(p[1][1]-p[0][1])}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+    else{const L=`M${p[0].join(' ')}L${p[1].join(' ')}`;
+      top+=k.t==='base'?`<path d="${L}" stroke="var(--hi)" stroke-width="7" stroke-linecap="round" opacity=".85"/>`:k.t==='ext'?`<path d="${L}" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="5 5"/>`:
+        `<path d="${L}" stroke="var(--red)" stroke-width="2.6" stroke-dasharray="7 5"/>`+(k.t==='r'?`<circle cx="${p[0][0]}" cy="${p[0][1]}" r="4" fill="var(--red)"/>`:'');
+      if(md>1&&k.lab){const a=k.at??.5,mx=p[0][0]+(p[1][0]-p[0][0])*a,my=p[0][1]+(p[1][1]-p[0][1])*a,len=Math.hypot(p[1][0]-p[0][0],p[1][1]-p[0][1])||1;
+        let nx=-(p[1][1]-p[0][1])/len,ny=(p[1][0]-p[0][0])/len;if(nx*(mx-cx)+ny*(my-cy)<0){nx=-nx;ny=-ny}
+        const w=k.lab.length*8+6,tx=Math.max(4,Math.min(Sw-w-4,mx+nx*20-w/2+nx*w/2)),ty=Math.max(16,Math.min(Sh-6,my+ny*20+6+ny*4));
+        txt+=`<text x="${tx}" y="${ty}" font-size="17" font-weight="500" font-family="STIX Two Text,serif" fill="var(--ink)" ${halo}>${lab(k.lab)}</text>`}}}
+  h+=`<path d="${d}" fill="var(--fill)" fill-opacity="${md?.8:1}" stroke="var(--pen)" stroke-width="${mini?2.2:3.2}" stroke-linejoin="round"/>`+top;
+  if(!mini&&t.form==='one'&&t.kind!=='house')t.pts.forEach((e,i)=>{const x=X(e[0]),y=Y(e[1]),l=Math.hypot(x-cx,y-cy)||1,tx=Math.max(4,Math.min(Sw-16,x+(x-cx)/l*17-6)),ty=Math.max(16,Math.min(Sh-4,y+(y-cy)/l*17+6));
+    h+=`<circle cx="${x}" cy="${y}" r="4.5" fill="var(--pen)"/>`;txt+=`<text x="${tx}" y="${ty}" font-size="18" font-style="italic" font-weight="500" font-family="STIX Two Text,serif" fill="var(--ink)" ${halo}>${'ABCD'[i]}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${Sw} ${Sh}`);svg.innerHTML=h+txt}
+
+/* ---------- стан ---------- */
+const $=i=>document.getElementById(i),NAME={tri:'трикутника',trap:'трапеції',par:'паралелограма',comp:'фігури'};
+const KEY='area-past',past={tri:[],trap:[],par:[],comp:[]};
+try{const d=JSON.parse(localStorage.getItem(KEY));for(const k in past)if(Array.isArray(d?.[k]))past[k]=d[k]}catch{}
+const make=k=>{const seen=new Set(past[k]),q=MAKE[k].map((_,i)=>{let t,c=0;do t=build(k,i);while(seen.has(t.key)&&c++<40);seen.add(t.key);return{t,v:t.form==='pi'?['','']:[''],tries:[],hint:false,st:'',tags:[]}});
+  past[k]=[...q.map(e=>e.t.key),...past[k]].slice(0,15);try{localStorage.setItem(KEY,JSON.stringify(past))}catch{}return{i:0,end:false,q}};
+let S={tab:'tri',s:{tri:make('tri'),trap:make('trap'),par:make('par'),comp:make('comp')}},warn='',act=0,fb=false;
+const phone=matchMedia('(max-width:679px)'),touch=matchMedia('(pointer:coarse)');
+const cur=()=>S.s[S.tab],now=()=>cur().q[cur().i];
+const valid=d=>d&&NAME[d.tab]&&Object.keys(NAME).every(k=>Array.isArray(d.s?.[k]?.q)&&d.s[k].q.length===5&&d.s[k].q.every(e=>e.t?.path&&Array.isArray(e.v)));
+const val=s=>{const r=/^(\d+(?:,\d+)?)(?:\/(\d+))?$/.exec(s);if(!r||r[2]&&!+r[2])return null;return +r[1].replace(',','.')/(r[2]||1)};
+const yours=(t,v)=>(t.form==='pi'?m(`${v[0]} ${t.sign} ${v[1]}π`):m(v[0]))+cm2;
+const answer=t=>(t.form==='pi'?m(`${t.A} ${t.sign} ${fq(t.B)}π`):m(n(t.S)))+cm2;
+const steps=t=>`<ol>${t.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+const slots=()=>[...$('eq').querySelectorAll('input')];
+const edit=()=>{if(fb){fb=false;$('side').className='';$('go').textContent='Перевірити'}};
+function template(){const q=now(),t=q.t,inp=i=>`<input id="s${i}" type="text" inputmode="none" maxlength="7" autocomplete="off" aria-label="${t.form==='pi'?(i?'Число перед π':'Число без π'):'Площа'}" placeholder="?">`;
+  $('eq').innerHTML=`<span><i>S</i> =</span>${inp(0)}`+(t.form==='pi'?`<span>${t.sign}</span>${inp(1)}<span>π</span>`:'')+'<span>см²</span>';
+  slots().forEach((e,i)=>{e.value=q.v[i];e.style.setProperty('--n',Math.max(1,e.value.length))})}
+const focus=i=>{const a=slots();act=Math.max(0,Math.min(a.length-1,i));const e=a[act];if(e){e.focus({preventScroll:true});touch.matches?e.setSelectionRange(9,9):e.select()}};
+function plot(){if(cur().end)return;const q=now();draw($('plot'),q.t,{marks:q.st?2:q.hint?1:0});$('plot').setAttribute('aria-label',`Рисунок ${NAME[S.tab]} на аркуші в клітинку`)}
+function render(){
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===S.tab));
+  const c=cur();$('work').hidden=c.end;$('done').hidden=!c.end;if(c.end)return finish();
+  const q=now(),t=q.t;
+  $('steps').innerHTML=c.q.map((e,i)=>`<li class="${i===c.i&&!e.st?'now':e.st}"${i===c.i?' aria-current="step"':''} aria-label="Приклад ${i+1}${{ok:', правильно',bad:', неправильно',shown:', розв’язок показано'}[e.st]||''}">${e.st==='ok'?'✓':e.st?'✕':i+1}</li>`).join('');
+  $('ask').textContent=`Знайди площу ${NAME[S.tab]}`;
+  $('sub').textContent='Сторона клітинки — 1 см.'+(t.form==='pi'?' Відповідь запиши через π.':'');
+  $('box').hidden=$('pad').hidden=!!q.st;template();
+  let h='';
+  if(q.st==='ok')h=`<b class="good">Правильно</b><p class="ans">${yours(t,q.tries[0])}</p><p><b>Хід розв’язання</b></p>${steps(t)}`;
+  else if(q.st){if(q.st==='bad')h=`<p><b class="bad">Неправильно</b>${why(t,t.form==='pi'?q.tries[0].map(val):val(q.tries[0][0]))[1]} Твоя відповідь: ${yours(t,q.tries[0])}.</p>`;
+    h+=`<p><b>Правильна відповідь</b></p><p class="ans">${answer(t)}</p><p><b>Хід розв’язання</b></p>${steps(t)}`}
+  else{if(warn)h+=`<p>${warn}</p>`;if(q.hint)h+=`<p><b>Підказка</b>${t.hint}</p>`}
+  $('msg').innerHTML=h;$('msg').hidden=!h;fb=fb&&phone.matches&&!!h&&!q.st;$('side').className=q.st?'st':fb?'fb':'';$('work').className=q.st?'seen':'';
+  $('go').textContent=q.st?(c.i<4?'Наступний приклад':'Підсумок'):fb?'Вписати числа':'Перевірити';
+  $('help').hidden=!!q.st;$('help').textContent=q.hint?'Розв’язок':'Підказка';
+  plot()}
+function finish(){
+  const q=cur().q,ok=q.filter(e=>e.st==='ok'),k=ok.length,hint=ok.filter(e=>e.hint).length,bad=q.filter(e=>e.st==='bad').length,tags=[...new Set(q.flatMap(e=>e.tags))];
+  $('score').innerHTML=`${k} <small>з 5</small>`;
+  $('dh').textContent=`Серію завершено: площа ${NAME[S.tab]}`;
+  $('dp').textContent=k===5&&!hint?'Усі площі знайдено правильно й без підказок.':[`Правильно: ${k}`+(hint?`, з них з підказкою: ${hint}`:''),bad?`Неправильно: ${bad}`:'',5-k-bad?`Показано розв’язок: ${5-k-bad}`:''].filter(Boolean).join('. ')+'.';
+  $('dt').textContent=tags.length?'Варто повторити: '+tags.map(s=>s[0].toLowerCase()+s.slice(1)).join(', ')+'.':'';
+  $('list').innerHTML=q.map(e=>`<li><svg aria-hidden="true"></svg><span class="a">${answer(e.t)}</span><p class="${e.st}">${{ok:'Правильно'+(e.hint?', з підказкою':''),bad:'Неправильно',shown:'Показано розв’язок'}[e.st]}</p>${e.st==='bad'?`<p>Твоя відповідь: ${yours(e.t,e.tries[0])}</p>`:''}</li>`).join('');
+  minis()}
+const minis=()=>cur().end&&[...$('list').querySelectorAll('svg')].forEach((s,i)=>draw(s,cur().q[i].t,{mini:1}));
+
+/* ---------- дії ---------- */
+const KEYS=['1','2','3','4','5','6','7','8','9','0',',','/','B','N'];
+const LAB={',':['Десяткова кома',','],'/':['Риска дробу','/'],B:['Стерти символ','<svg viewBox="0 0 24 24"><path d="M9 5h12v14H9l-6-7zM12 9l6 6m0-6-6 6"/></svg>'],N:['Наступна клітинка','<svg viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>']};
+$('pad').innerHTML=KEYS.map(k=>`<button type="button" data-k="${k}"${k==='N'?' class="wide"':''}${LAB[k]?` aria-label="${LAB[k][0]}"`:''}>${LAB[k]?LAB[k][1]:k}</button>`).join('');
+for(const ev of['pointerdown','mousedown'])$('pad').addEventListener(ev,e=>{if(e.target.closest('button'))e.preventDefault()});
+$('pad').addEventListener('click',e=>{const k=e.target.closest('button')?.dataset.k;if(!k)return;const all=slots();if(k==='N')return focus((act+1)%all.length);
+  const f=all[act];if(!f)return;let a=f.selectionStart,b=f.selectionEnd,v=f.value;
+  if(document.activeElement!==f)a=b=v.length;
+  if(k==='B'){if(a===b)a=Math.max(0,a-1);v=v.slice(0,a)+v.slice(b)}
+  else if(v.length-(b-a)<7){v=v.slice(0,a)+k+v.slice(b);a++}
+  f.value=v;f.focus({preventScroll:true});f.setSelectionRange(a,a);typed(f)});
+const clean=s=>s.replace(/\./g,',').replace(/:/g,'/').replace(/[^\d,/]/g,'');
+function typed(f){const v=clean(f.value);if(v!==f.value){const p=clean(f.value.slice(0,f.selectionStart)).length;f.value=v;f.setSelectionRange(p,p)}
+  f.style.setProperty('--n',Math.max(1,v.length));now().v[slots().indexOf(f)]=v}
+$('eq').addEventListener('input',e=>typed(e.target));
+$('eq').addEventListener('click',e=>{if(touch.matches&&e.target.matches('input'))e.target.setSelectionRange(9,9)});
+$('eq').addEventListener('focusin',e=>{act=slots().indexOf(e.target);edit()});
+$('eq').addEventListener('keydown',e=>{const f=e.target,a=slots(),i=a.indexOf(f);
+  if(e.key==='Enter'){e.preventDefault();const k=a.findIndex(x=>!x.value);k<0?go():focus(k)}
+  else if(e.key==='ArrowRight'&&f.selectionEnd===f.value.length&&i<a.length-1){e.preventDefault();focus(i+1)}
+  else if(e.key==='ArrowLeft'&&!f.selectionStart&&i){e.preventDefault();focus(i-1)}});
+function go(){const c=cur(),q=now(),t=q.t;
+  if(q.st){warn='';fb=false;if(c.i<4)c.i++;else c.end=true;render();if(c.end){scrollTo(0,0);$('dh').focus({preventScroll:true})}else{if(phone.matches)scrollTo(0,0);focus(0)}return}
+  if(fb){edit();return focus(Math.max(0,q.v.findIndex(x=>val(x)===null)))}
+  warn='';const bad=q.v.findIndex(x=>val(x)===null);
+  if(bad>=0){warn=q.v[bad]?'Не вдалося прочитати число. Можна писати цілі числа, десяткові дроби (7,5) або звичайні (15/2).':q.v.length>1?'Заповни обидві клітинки. Якщо число перед π не видно, це 1.':'Впиши площу в клітинку.';fb=true;render();if(!fb)focus(bad);return}
+  const x=q.v.map(val),ok=t.form==='pi'?eq(x[0],t.A)&&eq(x[1],t.B):eq(x[0],t.S);
+  q.tries.push([...q.v]);q.st=ok?'ok':'bad';if(!ok)q.tags.push(why(t,t.form==='pi'?x:x[0])[0]);
+  render();if(!phone.matches)$('msg').scrollIntoView({block:'nearest'});$('go').focus({preventScroll:true})}
+$('go').addEventListener('click',go);
+$('help').addEventListener('click',()=>{const q=now();warn='';if(q.hint)q.st='shown';else{q.hint=true;fb=true}render();if(!phone.matches)$('msg').scrollIntoView({block:'nearest'})});
+const fresh=()=>{S.s[S.tab]=make(S.tab);warn='';fb=false;act=0;render();scrollTo(0,0)};
+const renew=()=>{for(const k in S.s)if(!S.s[k].end)S.s[k]=make(k);warn='';fb=false;act=0;render()};
+$('again').addEventListener('click',fresh);$('new').addEventListener('click',fresh);
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('button');if(b){S.tab=b.dataset.tab;warn='';fb=false;act=0;render()}});
+const ro=new ResizeObserver(()=>{plot();minis()});ro.observe(document.body);
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden){away=Date.now();return}if(away&&Date.now()-away>6e5&&!cur().end)renew();else if(!cur().end)plot()});
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+const start=d=>{if(valid(d))S=d;render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+
+}
+</script>
+</body></html>
